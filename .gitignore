@@ -1,0 +1,19 @@
+# Data (download separately, never commit)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model checkpoints and large outputs
+checkpoints/
+*.pt
+*.pkl
+results/predictions/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
