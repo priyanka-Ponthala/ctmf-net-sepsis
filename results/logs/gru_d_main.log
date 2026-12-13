@@ -1,0 +1,31 @@
+device=cpu (threads=22) | patients train/val/test = 28235/6050/6051 | data loaded in 4s
+model=gru_d | parameters=29,253
+epoch   1 | loss 0.03302 | val AUPRC 0.0338 * | 46s
+epoch   2 | loss 0.01987 | val AUPRC 0.0436 * | 50s
+epoch   3 | loss 0.01967 | val AUPRC 0.0529 * | 55s
+epoch   4 | loss 0.01887 | val AUPRC 0.0615 * | 54s
+epoch   5 | loss 0.01824 | val AUPRC 0.0727 * | 60s
+epoch   6 | loss 0.01788 | val AUPRC 0.0764 * | 59s
+epoch   7 | loss 0.01871 | val AUPRC 0.0790 * | 56s
+epoch   8 | loss 0.01795 | val AUPRC 0.0766 | 55s
+epoch   9 | loss 0.01830 | val AUPRC 0.0757 | 60s
+epoch  10 | loss 0.01780 | val AUPRC 0.0800 * | 59s
+epoch  11 | loss 0.01689 | val AUPRC 0.0812 * | 57s
+epoch  12 | loss 0.01712 | val AUPRC 0.0829 * | 54s
+epoch  13 | loss 0.01670 | val AUPRC 0.0861 * | 60s
+epoch  14 | loss 0.01691 | val AUPRC 0.0846 | 60s
+epoch  15 | loss 0.01687 | val AUPRC 0.0775 | 59s
+epoch  16 | loss 0.01661 | val AUPRC 0.0818 | 63s
+epoch  17 | loss 0.01650 | val AUPRC 0.0827 | 59s
+epoch  18 | loss 0.01615 | val AUPRC 0.0801 | 60s
+epoch  19 | loss 0.01579 | val AUPRC 0.0782 | 65s
+epoch  20 | loss 0.01607 | val AUPRC 0.0669 | 62s
+epoch  21 | loss 0.01590 | val AUPRC 0.0765 | 62s
+epoch  22 | loss 0.01524 | val AUPRC 0.0760 | 64s
+epoch  23 | loss 0.01604 | val AUPRC 0.0757 | 61s
+early stopping: no improvement for 10 epochs
+
+best epoch 13 (val AUPRC 0.0861) | threshold 0.19 (val Utility 0.3462)
+TEST: auroc 0.8151 | auprc 0.0898 | utility 0.3504 | precision 0.0621 | recall 0.6208 | f1 0.1129
+95% CI: {"auroc_ci": [0.7995, 0.8317], "auprc_ci": [0.0771, 0.1068], "utility_ci": [0.3116, 0.3906]}
+total time 1539s | checkpoint checkpoints\gru_d_main.pt | row -> results\runs.csv

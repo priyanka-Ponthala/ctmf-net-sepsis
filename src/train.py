@@ -10,6 +10,7 @@ logit per hour. Protocol, identical for all models:
 """
 import argparse
 import json
+import os
 import random
 import time
 
@@ -103,12 +104,14 @@ def main():
 
     set_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cpu":
+        torch.set_num_threads(os.cpu_count())           # use every CPU thread (default is fewer)
     name = f"{args.model}_quick" if args.quick else args.model
     limit = 500 if args.quick else None
 
     t0 = time.time()
     train_ds, val_ds, test_ds = (PatientDataset(args.scenario, p, limit, args.seed) for p in ("train", "val", "test"))
-    print(f"device={device} | patients train/val/test = {len(train_ds)}/{len(val_ds)}/{len(test_ds)} "
+    print(f"device={device} (threads={torch.get_num_threads()}) | patients train/val/test = {len(train_ds)}/{len(val_ds)}/{len(test_ds)} "
           f"| data loaded in {time.time() - t0:.0f}s")
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, collate_fn=collate,
