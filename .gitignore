@@ -17,3 +17,6 @@ results/predictions/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Smoke-test runs (python -m src.train --quick)
+results/runs_quick.csv

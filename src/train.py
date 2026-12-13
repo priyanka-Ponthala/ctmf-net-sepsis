@@ -1,0 +1,160 @@
+"""Generic trainer for sequence models (GRU-D now, CTMF-Net later).
+
+    python -m src.train --model gru_d --scenario main            # full run (Colab GPU)
+    python -m src.train --model gru_d --scenario main --quick    # 500 patients, 2 epochs
+
+Every model receives a padded batch dict (see dataset.py) and returns one
+logit per hour. Protocol, identical for all models:
+  train with focal loss -> early stop on validation AUPRC -> reload best
+  checkpoint -> threshold on VAL (Utility) -> score TEST once -> save_run().
+"""
+import argparse
+import json
+import random
+import time
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from sklearn.metrics import average_precision_score
+from torch.utils.data import DataLoader
+
+from src.dataset import PatientDataset, collate, patient_sampler
+from src.evaluate import ROOT, choose_threshold, save_run
+from src.models.gru_d import GRUD
+
+MODELS = {"gru_d": GRUD}                                 # CTMF-Net is added here in Phase 4
+CKPT_DIR = ROOT / "checkpoints"
+
+
+def set_seed(seed: int) -> None:
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+
+
+def focal_loss(logits, labels, valid, alpha: float = 0.25, gamma: float = 2.0):
+    """Focal loss per hour, averaged over REAL hours only (valid = pad_mask).
+    (1 - p_t)^gamma shrinks the loss of easy, confident hours so training
+    focuses on the hard ones; alpha balances positives vs negatives."""
+    bce = F.binary_cross_entropy_with_logits(logits, labels, reduction="none")
+    p = torch.sigmoid(logits)
+    p_t = p * labels + (1 - p) * (1 - labels)            # probability of the TRUE class
+    a_t = alpha * labels + (1 - alpha) * (1 - labels)
+    loss = a_t * (1 - p_t) ** gamma * bce
+    return (loss * valid).sum() / valid.sum()
+
+
+def to_device(batch: dict, device) -> dict:
+    return {k: v.to(device) if torch.is_tensor(v) else v for k, v in batch.items()}
+
+
+def train_epoch(model, loader, optimizer, device) -> float:
+    model.train()
+    total = 0.0
+    for batch in loader:
+        batch = to_device(batch, device)
+        loss = focal_loss(model(batch), batch["labels"], batch["pad_mask"])
+        optimizer.zero_grad()
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # avoid exploding RNN gradients
+        optimizer.step()
+        total += loss.item()
+    return total / len(loader)
+
+
+@torch.no_grad()
+def predict(model, loader, device) -> pd.DataFrame:
+    """Hour-level prediction table (real hours only) in evaluate.py's format."""
+    model.eval()
+    rows = []
+    for batch in loader:
+        prob = torch.sigmoid(model(to_device(batch, device))).cpu().numpy()
+        valid = batch["pad_mask"].numpy().astype(bool)
+        lengths = valid.sum(1)
+        rows.append(pd.DataFrame({
+            "patient_id": np.repeat(batch["patient_id"], lengths),
+            "hour": batch["hour"].numpy()[valid],
+            "label": batch["labels"].numpy()[valid].astype(int),
+            "prob": prob[valid]}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def eval_loader(ds, batch_size):
+    # Sorting patients by stay length keeps padding (wasted compute) small.
+    return DataLoader(ds, batch_size=batch_size, sampler=np.argsort(ds.lengths).tolist(), collate_fn=collate)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", choices=list(MODELS), required=True)
+    ap.add_argument("--scenario", default="main", choices=["main", "cross_hospital"])
+    ap.add_argument("--epochs", type=int, default=100)
+    ap.add_argument("--patients_per_epoch", type=int, default=8000)
+    ap.add_argument("--batch_size", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--weight_decay", type=float, default=1e-4)
+    ap.add_argument("--patience", type=int, default=10)
+    ap.add_argument("--n_boot", type=int, default=1000)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--quick", action="store_true", help="500 patients per part, 2 epochs (smoke test)")
+    args = ap.parse_args()
+    if args.quick:
+        args.epochs, args.patients_per_epoch, args.n_boot = 2, 500, 50
+
+    set_seed(args.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    name = f"{args.model}_quick" if args.quick else args.model
+    limit = 500 if args.quick else None
+
+    t0 = time.time()
+    train_ds, val_ds, test_ds = (PatientDataset(args.scenario, p, limit, args.seed) for p in ("train", "val", "test"))
+    print(f"device={device} | patients train/val/test = {len(train_ds)}/{len(val_ds)}/{len(test_ds)} "
+          f"| data loaded in {time.time() - t0:.0f}s")
+
+    train_loader = DataLoader(train_ds, batch_size=args.batch_size, collate_fn=collate,
+                              sampler=patient_sampler(train_ds, args.patients_per_epoch, seed=args.seed))
+    val_loader, test_loader = eval_loader(val_ds, args.batch_size), eval_loader(test_ds, args.batch_size)
+
+    model = MODELS[args.model]().to(device)
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"model={args.model} | parameters={n_params:,}")
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+
+    CKPT_DIR.mkdir(exist_ok=True)
+    ckpt = CKPT_DIR / f"{name}_{args.scenario}.pt"
+    best_auprc, best_epoch, waited = -1.0, 0, 0
+    for epoch in range(1, args.epochs + 1):
+        t = time.time()
+        loss = train_epoch(model, train_loader, optimizer, device)
+        val = predict(model, val_loader, device)
+        auprc = average_precision_score(val["label"], val["prob"])
+        improved = auprc > best_auprc
+        if improved:
+            best_auprc, best_epoch, waited = auprc, epoch, 0
+            torch.save({"model": model.state_dict(), "epoch": epoch, "val_auprc": auprc, "args": vars(args)}, ckpt)
+        else:
+            waited += 1
+        print(f"epoch {epoch:3d} | loss {loss:.5f} | val AUPRC {auprc:.4f}{' *' if improved else ''} "
+              f"| {time.time() - t:.0f}s")
+        if waited >= args.patience:
+            print(f"early stopping: no improvement for {args.patience} epochs")
+            break
+
+    # Reload the best epoch, then the same evaluation protocol as every other model.
+    model.load_state_dict(torch.load(ckpt, map_location=device)["model"])
+    val_pred, test_pred = predict(model, val_loader, device), predict(model, test_loader, device)
+    threshold, val_utility = choose_threshold(val_pred)
+    settings = {k: v for k, v in vars(args).items() if k not in ("model", "scenario", "n_boot")}
+    settings.update(best_epoch=best_epoch, best_val_auprc=round(best_auprc, 4), parameters=n_params)
+    runs_csv = ROOT / "results" / ("runs_quick.csv" if args.quick else "runs.csv")
+    m = save_run(name, args.scenario, settings, threshold, test_pred, val_pred, args.n_boot, runs_csv)
+
+    print(f"\nbest epoch {best_epoch} (val AUPRC {best_auprc:.4f}) | threshold {threshold:.2f} "
+          f"(val Utility {val_utility:.4f})")
+    print("TEST: " + " | ".join(f"{k} {m[k]:.4f}" for k in ("auroc", "auprc", "utility", "precision", "recall", "f1")))
+    print("95% CI: " + json.dumps({k: [round(v, 4) for v in m[k]] for k in ("auroc_ci", "auprc_ci", "utility_ci")}))
+    print(f"total time {time.time() - t0:.0f}s | checkpoint {ckpt.relative_to(ROOT)} | row -> {runs_csv.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

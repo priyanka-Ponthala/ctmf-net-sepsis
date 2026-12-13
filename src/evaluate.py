@@ -144,8 +144,10 @@ def bootstrap_ci(pred: pd.DataFrame, threshold: float, n_boot: int = 1000, seed:
 
 # --------------------------------------------------------------------- save
 def save_run(model: str, scenario: str, settings: dict, threshold: float,
-             test_pred: pd.DataFrame, val_pred: pd.DataFrame = None, n_boot: int = 1000) -> dict:
-    """Save predictions (git-ignored) and append one row of TEST metrics to runs.csv."""
+             test_pred: pd.DataFrame, val_pred: pd.DataFrame = None, n_boot: int = 1000,
+             runs_csv: Path = RUNS_CSV) -> dict:
+    """Save predictions (git-ignored) and append one row of TEST metrics to runs.csv
+    (quick test runs pass a different runs_csv so they never mix with real experiments)."""
     PRED_DIR.mkdir(parents=True, exist_ok=True)
     for part, df in [("test", test_pred), ("val", val_pred)]:
         if df is not None:
@@ -160,6 +162,6 @@ def save_run(model: str, scenario: str, settings: dict, threshold: float,
             row[k.replace("_ci", "_lo")], row[k.replace("_ci", "_hi")] = round(v[0], 4), round(v[1], 4)
         else:
             row[k] = round(v, 4) if isinstance(v, float) else v
-    RUNS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame([row]).to_csv(RUNS_CSV, mode="a", header=not RUNS_CSV.exists(), index=False)
+    runs_csv.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([row]).to_csv(runs_csv, mode="a", header=not runs_csv.exists(), index=False)
     return metrics
