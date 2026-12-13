@@ -26,6 +26,12 @@ SEED = 42
 DT_EARLY, DT_OPTIMAL, DT_LATE = -12, -6, 3   # official challenge constants
 
 
+def prediction_table(df: pd.DataFrame, prob) -> pd.DataFrame:
+    """Standard predictions table from a load_split()/load_flat() frame and its risks."""
+    return pd.DataFrame({"patient_id": df["patient_id"], "hour": df["hour"],
+                         "label": df["SepsisLabel"].astype(int), "prob": prob})
+
+
 # ------------------------------------------------------------------ utility
 def _patients(pred: pd.DataFrame) -> list:
     """List of (labels, probs) arrays per patient, in time order."""

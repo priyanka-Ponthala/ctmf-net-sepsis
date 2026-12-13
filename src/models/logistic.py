@@ -13,17 +13,14 @@ import time
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
-from src.evaluate import choose_threshold, save_run
+from src.evaluate import choose_threshold, prediction_table, save_run
 from src.flat_features import FLAT_FEATURES, load_flat
 
 SETTINGS = {"C": 1.0, "class_weight": "balanced", "max_iter": 1000, "solver": "lbfgs"}
 
 
 def predictions(model, df: pd.DataFrame) -> pd.DataFrame:
-    """Predictions table in the format evaluate.py expects."""
-    return pd.DataFrame({"patient_id": df["patient_id"], "hour": df["hour"],
-                         "label": df["SepsisLabel"].astype(int),
-                         "prob": model.predict_proba(df[FLAT_FEATURES])[:, 1]})
+    return prediction_table(df, model.predict_proba(df[FLAT_FEATURES])[:, 1])
 
 
 def run(scenario: str, n_boot: int) -> dict:
