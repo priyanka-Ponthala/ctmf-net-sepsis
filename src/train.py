@@ -23,9 +23,33 @@ from torch.utils.data import DataLoader
 
 from src.dataset import PatientDataset, collate, patient_sampler
 from src.evaluate import ROOT, choose_threshold, save_run
+from src.models.ctmf_net import CTMFNet
 from src.models.gru_d import GRUD
 
-MODELS = {"gru_d": GRUD}                                 # CTMF-Net is added here in Phase 4
+MODELS = {"gru_d": GRUD, "ctmf_net": CTMFNet}
+ABLATION_ARGS = ("branch", "fusion", "no_mask", "no_gap", "window")   # CTMF-Net only
+
+
+def build_model(args):
+    if args.model == "ctmf_net":
+        return CTMFNet(branch=args.branch, fusion=args.fusion, use_mask=not args.no_mask,
+                       use_gap=not args.no_gap, window=args.window)
+    return MODELS[args.model]()
+
+
+def run_name(args) -> str:
+    """Unique name per variant, so checkpoints / predictions never overwrite each other,
+    e.g. ctmf_net, ctmf_net_clinical, ctmf_net_concat_w12, gru_d_lr5e-4_quick."""
+    parts = [args.model]
+    if args.model == "ctmf_net":
+        parts += [args.branch] if args.branch != "both" else []
+        parts += ["concat"] if args.fusion == "concat" else []
+        parts += ["nomask"] if args.no_mask else []
+        parts += ["nogap"] if args.no_gap else []
+        parts += [f"w{args.window}"] if args.window else []
+    parts += [args.tag] if args.tag else []
+    parts += ["quick"] if args.quick else []
+    return "_".join(parts)
 CKPT_DIR = ROOT / "checkpoints"
 
 
@@ -97,7 +121,14 @@ def main():
     ap.add_argument("--patience", type=int, default=10)
     ap.add_argument("--n_boot", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--tag", default="", help="suffix for the run name, e.g. lr5e-4 (keeps files apart)")
     ap.add_argument("--quick", action="store_true", help="500 patients per part, 2 epochs (smoke test)")
+    # CTMF-Net ablation switches (E2)
+    ap.add_argument("--branch", default="both", choices=["both", "clinical", "missing"])
+    ap.add_argument("--fusion", default="gate", choices=["gate", "concat"])
+    ap.add_argument("--no_mask", action="store_true", help="hide masks from the pattern branch")
+    ap.add_argument("--no_gap", action="store_true", help="hide time gaps from the pattern branch")
+    ap.add_argument("--window", type=int, default=None, help="only the last N hours of history")
     args = ap.parse_args()
     if args.quick:
         args.epochs, args.patients_per_epoch, args.n_boot = 2, 500, 50
@@ -106,7 +137,7 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cpu":
         torch.set_num_threads(os.cpu_count())           # use every CPU thread (default is fewer)
-    name = f"{args.model}_quick" if args.quick else args.model
+    name = run_name(args)
     limit = 500 if args.quick else None
 
     t0 = time.time()
@@ -118,9 +149,9 @@ def main():
                               sampler=patient_sampler(train_ds, args.patients_per_epoch, seed=args.seed))
     val_loader, test_loader = eval_loader(val_ds, args.batch_size), eval_loader(test_ds, args.batch_size)
 
-    model = MODELS[args.model]().to(device)
+    model = build_model(args).to(device)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"model={args.model} | parameters={n_params:,}")
+    print(f"model={name} | parameters={n_params:,}")
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
 
     CKPT_DIR.mkdir(exist_ok=True)
@@ -147,7 +178,8 @@ def main():
     model.load_state_dict(torch.load(ckpt, map_location=device)["model"])
     val_pred, test_pred = predict(model, val_loader, device), predict(model, test_loader, device)
     threshold, val_utility = choose_threshold(val_pred)
-    settings = {k: v for k, v in vars(args).items() if k not in ("model", "scenario", "n_boot")}
+    skip = ("model", "scenario", "n_boot") + (ABLATION_ARGS if args.model != "ctmf_net" else ())
+    settings = {k: v for k, v in vars(args).items() if k not in skip}
     settings.update(best_epoch=best_epoch, best_val_auprc=round(best_auprc, 4), parameters=n_params)
     runs_csv = ROOT / "results" / ("runs_quick.csv" if args.quick else "runs.csv")
     m = save_run(name, args.scenario, settings, threshold, test_pred, val_pred, args.n_boot, runs_csv)

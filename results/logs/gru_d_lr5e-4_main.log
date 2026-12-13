@@ -1,0 +1,8 @@
+device=cpu (threads=22) | patients train/val/test = 28235/6050/6051 | data loaded in 5s
+model=gru_d | parameters=29,253
+epoch   1 | loss 0.04364 | val AUPRC 0.0285 * | 38s
+epoch   2 | loss 0.02101 | val AUPRC 0.0366 * | 38s
+epoch   3 | loss 0.02076 | val AUPRC 0.0425 * | 54s
+epoch   4 | loss 0.01994 | val AUPRC 0.0460 * | 56s
+epoch   5 | loss 0.01912 | val AUPRC 0.0502 * | 67s
+epoch   6 | loss 0.01869 | val AUPRC 0.0551 * | 55s

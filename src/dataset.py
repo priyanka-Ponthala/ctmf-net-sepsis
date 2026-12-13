@@ -9,6 +9,7 @@ Each item is a dict of tensors with one row per hour:
     deltas  (T, 34)  change at a new measurement (z-scored)
     context (T, 15)  running max/min + lab count
     static  (T, 6)   Age, Gender, Unit1, Unit2, HospAdmTime, ICULOS
+    rolling (T, 24)  3-hour mean/std/diff of the 8 vitals (same function as flat_features.py)
     labels  (T,)     SepsisLabel per hour
 """
 import numpy as np
@@ -17,10 +18,11 @@ import torch
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import Dataset, WeightedRandomSampler
 
+from src.flat_features import ROLL_FEATURES, add_rolling
 from src.preprocess import CONTEXT, DELTAS, GAPS, MASKS, SIGNALS, STATIC, _read_json, load_split
 
 GROUPS = {"values": SIGNALS, "masks": MASKS, "gaps": GAPS, "deltas": DELTAS,
-          "context": CONTEXT, "static": STATIC}
+          "context": CONTEXT, "static": STATIC, "rolling": ROLL_FEATURES}
 
 
 class PatientDataset(Dataset):
@@ -29,6 +31,7 @@ class PatientDataset(Dataset):
         if max_patients:                                  # --quick: small random subset
             ids = df["patient_id"].drop_duplicates().sample(max_patients, random_state=seed)
             df = df[df["patient_id"].isin(ids)].reset_index(drop=True)
+        df = add_rolling(df)                              # causal, per patient: same as LR / XGBoost
 
         # Undo z-score and log1p on gaps -> hours since last measurement.
         stats = _read_json(f"stats_{scenario}.json")
