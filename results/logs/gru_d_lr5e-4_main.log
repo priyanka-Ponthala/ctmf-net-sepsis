@@ -6,3 +6,30 @@ epoch   3 | loss 0.02076 | val AUPRC 0.0425 * | 54s
 epoch   4 | loss 0.01994 | val AUPRC 0.0460 * | 56s
 epoch   5 | loss 0.01912 | val AUPRC 0.0502 * | 67s
 epoch   6 | loss 0.01869 | val AUPRC 0.0551 * | 55s
+epoch   7 | loss 0.01942 | val AUPRC 0.0618 * | 74s
+epoch   8 | loss 0.01862 | val AUPRC 0.0632 * | 39s
+epoch   9 | loss 0.01891 | val AUPRC 0.0660 * | 41s
+epoch  10 | loss 0.01837 | val AUPRC 0.0725 * | 42s
+epoch  11 | loss 0.01758 | val AUPRC 0.0772 * | 46s
+epoch  12 | loss 0.01782 | val AUPRC 0.0783 * | 38s
+epoch  13 | loss 0.01725 | val AUPRC 0.0791 * | 41s
+epoch  14 | loss 0.01755 | val AUPRC 0.0812 * | 37s
+epoch  15 | loss 0.01756 | val AUPRC 0.0780 | 36s
+epoch  16 | loss 0.01743 | val AUPRC 0.0809 | 39s
+epoch  17 | loss 0.01734 | val AUPRC 0.0868 * | 41s
+epoch  18 | loss 0.01715 | val AUPRC 0.0831 | 38s
+epoch  19 | loss 0.01679 | val AUPRC 0.0816 | 40s
+epoch  20 | loss 0.01700 | val AUPRC 0.0821 | 37s
+epoch  21 | loss 0.01707 | val AUPRC 0.0831 | 39s
+epoch  22 | loss 0.01653 | val AUPRC 0.0810 | 42s
+epoch  23 | loss 0.01748 | val AUPRC 0.0767 | 39s
+epoch  24 | loss 0.01625 | val AUPRC 0.0817 | 43s
+epoch  25 | loss 0.01630 | val AUPRC 0.0785 | 37s
+epoch  26 | loss 0.01612 | val AUPRC 0.0736 | 39s
+epoch  27 | loss 0.01633 | val AUPRC 0.0795 | 38s
+early stopping: no improvement for 10 epochs
+
+best epoch 17 (val AUPRC 0.0868) | threshold 0.21 (val Utility 0.3590)
+TEST: auroc 0.8101 | auprc 0.1010 | utility 0.3519 | precision 0.0637 | recall 0.6028 | f1 0.1152
+95% CI: {"auroc_ci": [0.7936, 0.8274], "auprc_ci": [0.0874, 0.1215], "utility_ci": [0.3115, 0.3937]}
+total time 1345s | checkpoint checkpoints\gru_d_lr5e-4_main.pt | row -> results\runs.csv

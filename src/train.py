@@ -5,10 +5,12 @@
 
 Every model receives a padded batch dict (see dataset.py) and returns one
 logit per hour. Protocol, identical for all models:
-  train with focal loss -> early stop on validation AUPRC -> reload best
+  train (focal or weighted BCE loss, optional EMA of weights) -> early stop on
+  validation AUPRC -> reload best
   checkpoint -> threshold on VAL (Utility) -> score TEST once -> save_run().
 """
 import argparse
+import copy
 import json
 import os
 import random
@@ -50,6 +52,8 @@ def run_name(args) -> str:
     parts += [args.tag] if args.tag else []
     parts += ["quick"] if args.quick else []
     return "_".join(parts)
+
+
 CKPT_DIR = ROOT / "checkpoints"
 
 
@@ -69,20 +73,58 @@ def focal_loss(logits, labels, valid, alpha: float = 0.25, gamma: float = 2.0):
     return (loss * valid).sum() / valid.sum()
 
 
+def bce_loss(logits, labels, valid, pos_weight: float):
+    """Weighted BCE per hour, averaged over REAL hours only. pos_weight = how much
+    more a septic hour counts than a non-septic one (like class_weight in LR)."""
+    pw = torch.tensor(pos_weight, device=logits.device)
+    loss = F.binary_cross_entropy_with_logits(logits, labels, pos_weight=pw, reduction="none")
+    return (loss * valid).sum() / valid.sum()
+
+
+def sampled_pos_weight(ds, sampler) -> float:
+    """negative hours / positive hours, as the patient sampler will draw them
+    (expected value from the sampling weights, so no random numbers are used)."""
+    w = sampler.weights.numpy()
+    pos = np.array([ds.arrays["labels"][s:e].sum() for s, e in ds.slices])
+    return float((w * (ds.lengths - pos)).sum() / (w * pos).sum())
+
+
+class EMA:
+    """Exponential moving average of the weights: after every step
+        shadow = decay * shadow + (1 - decay) * weights.
+    The shadow copy averages out step-to-step noise (decay 0.999 ~ last 1000 steps);
+    we validate and checkpoint the shadow copy, not the raw weights."""
+
+    def __init__(self, model, decay: float):
+        self.decay = decay
+        self.model = copy.deepcopy(model).eval()
+        for p in self.model.parameters():
+            p.requires_grad_(False)
+
+    @torch.no_grad()
+    def update(self, model):
+        for shadow, p in zip(self.model.parameters(), model.parameters()):
+            shadow.lerp_(p, 1 - self.decay)          # shadow + (1-decay) * (p - shadow)
+        for shadow, b in zip(self.model.buffers(), model.buffers()):
+            shadow.copy_(b)
+
+
 def to_device(batch: dict, device) -> dict:
     return {k: v.to(device) if torch.is_tensor(v) else v for k, v in batch.items()}
 
 
-def train_epoch(model, loader, optimizer, device) -> float:
+def train_epoch(model, loader, optimizer, device, loss_fn, ema=None) -> float:
     model.train()
     total = 0.0
     for batch in loader:
         batch = to_device(batch, device)
-        loss = focal_loss(model(batch), batch["labels"], batch["pad_mask"])
+        loss = loss_fn(model(batch), batch["labels"], batch["pad_mask"])
         optimizer.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # avoid exploding RNN gradients
         optimizer.step()
+        if ema:
+            ema.update(model)
         total += loss.item()
     return total / len(loader)
 
@@ -123,6 +165,8 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tag", default="", help="suffix for the run name, e.g. lr5e-4 (keeps files apart)")
     ap.add_argument("--quick", action="store_true", help="500 patients per part, 2 epochs (smoke test)")
+    ap.add_argument("--loss", default="focal", choices=["focal", "bce"])
+    ap.add_argument("--ema", type=float, default=None, help="EMA decay of the weights, e.g. 0.999")
     # CTMF-Net ablation switches (E2)
     ap.add_argument("--branch", default="both", choices=["both", "clinical", "missing"])
     ap.add_argument("--fusion", default="gate", choices=["gate", "concat"])
@@ -145,27 +189,35 @@ def main():
     print(f"device={device} (threads={torch.get_num_threads()}) | patients train/val/test = {len(train_ds)}/{len(val_ds)}/{len(test_ds)} "
           f"| data loaded in {time.time() - t0:.0f}s")
 
-    train_loader = DataLoader(train_ds, batch_size=args.batch_size, collate_fn=collate,
-                              sampler=patient_sampler(train_ds, args.patients_per_epoch, seed=args.seed))
+    sampler = patient_sampler(train_ds, args.patients_per_epoch, seed=args.seed)
+    train_loader = DataLoader(train_ds, batch_size=args.batch_size, collate_fn=collate, sampler=sampler)
     val_loader, test_loader = eval_loader(val_ds, args.batch_size), eval_loader(test_ds, args.batch_size)
 
     model = build_model(args).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"model={name} | parameters={n_params:,}")
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    if args.loss == "bce":
+        pos_weight = sampled_pos_weight(train_ds, sampler)
+        loss_fn = lambda logits, y, valid: bce_loss(logits, y, valid, pos_weight)
+        print(f"loss=bce | pos_weight={pos_weight:.1f} (negative/positive hours as sampled)")
+    else:
+        pos_weight, loss_fn = None, focal_loss
+    ema = EMA(model, args.ema) if args.ema else None
 
     CKPT_DIR.mkdir(exist_ok=True)
     ckpt = CKPT_DIR / f"{name}_{args.scenario}.pt"
     best_auprc, best_epoch, waited = -1.0, 0, 0
     for epoch in range(1, args.epochs + 1):
         t = time.time()
-        loss = train_epoch(model, train_loader, optimizer, device)
-        val = predict(model, val_loader, device)
+        loss = train_epoch(model, train_loader, optimizer, device, loss_fn, ema)
+        eval_model = ema.model if ema else model         # with --ema, judge and save the averaged weights
+        val = predict(eval_model, val_loader, device)
         auprc = average_precision_score(val["label"], val["prob"])
         improved = auprc > best_auprc
         if improved:
             best_auprc, best_epoch, waited = auprc, epoch, 0
-            torch.save({"model": model.state_dict(), "epoch": epoch, "val_auprc": auprc, "args": vars(args)}, ckpt)
+            torch.save({"model": eval_model.state_dict(), "epoch": epoch, "val_auprc": auprc, "args": vars(args)}, ckpt)
         else:
             waited += 1
         print(f"epoch {epoch:3d} | loss {loss:.5f} | val AUPRC {auprc:.4f}{' *' if improved else ''} "
@@ -180,7 +232,7 @@ def main():
     threshold, val_utility = choose_threshold(val_pred)
     skip = ("model", "scenario", "n_boot") + (ABLATION_ARGS if args.model != "ctmf_net" else ())
     settings = {k: v for k, v in vars(args).items() if k not in skip}
-    settings.update(best_epoch=best_epoch, best_val_auprc=round(best_auprc, 4), parameters=n_params)
+    settings.update(pos_weight=round(pos_weight, 2) if pos_weight else None, best_epoch=best_epoch, best_val_auprc=round(best_auprc, 4), parameters=n_params)
     runs_csv = ROOT / "results" / ("runs_quick.csv" if args.quick else "runs.csv")
     m = save_run(name, args.scenario, settings, threshold, test_pred, val_pred, args.n_boot, runs_csv)
 

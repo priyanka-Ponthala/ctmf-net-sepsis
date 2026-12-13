@@ -1,0 +1,31 @@
+device=cpu (threads=22) | patients train/val/test = 17285/3051/20000 | data loaded in 16s
+model=gru_d_lr5e-4_ema | parameters=29,253
+epoch   1 | loss 0.04201 | val AUPRC 0.0259 * | 46s
+epoch   2 | loss 0.02048 | val AUPRC 0.0274 * | 43s
+epoch   3 | loss 0.02057 | val AUPRC 0.0304 * | 47s
+epoch   4 | loss 0.01985 | val AUPRC 0.0332 * | 45s
+epoch   5 | loss 0.01951 | val AUPRC 0.0353 * | 45s
+epoch   6 | loss 0.01850 | val AUPRC 0.0395 * | 45s
+epoch   7 | loss 0.01871 | val AUPRC 0.0443 * | 45s
+epoch   8 | loss 0.01845 | val AUPRC 0.0492 * | 44s
+epoch   9 | loss 0.01825 | val AUPRC 0.0537 * | 46s
+epoch  10 | loss 0.01845 | val AUPRC 0.0586 * | 46s
+epoch  11 | loss 0.01801 | val AUPRC 0.0635 * | 46s
+epoch  12 | loss 0.01813 | val AUPRC 0.0686 * | 47s
+epoch  13 | loss 0.01772 | val AUPRC 0.0738 * | 47s
+epoch  14 | loss 0.01777 | val AUPRC 0.0785 * | 48s
+epoch  15 | loss 0.01759 | val AUPRC 0.0835 * | 48s
+epoch  16 | loss 0.01706 | val AUPRC 0.0881 * | 46s
+epoch  17 | loss 0.01721 | val AUPRC 0.0921 * | 46s
+epoch  18 | loss 0.01705 | val AUPRC 0.0959 * | 47s
+epoch  19 | loss 0.01649 | val AUPRC 0.0986 * | 47s
+epoch  20 | loss 0.01648 | val AUPRC 0.1008 * | 46s
+epoch  21 | loss 0.01667 | val AUPRC 0.1020 * | 45s
+epoch  22 | loss 0.01665 | val AUPRC 0.1031 * | 50s
+epoch  23 | loss 0.01575 | val AUPRC 0.1033 * | 48s
+epoch  24 | loss 0.01612 | val AUPRC 0.1031 | 43s
+epoch  25 | loss 0.01516 | val AUPRC 0.1012 | 41s
+epoch  26 | loss 0.01585 | val AUPRC 0.0996 | 45s
+epoch  27 | loss 0.01555 | val AUPRC 0.0979 | 43s
+epoch  28 | loss 0.01532 | val AUPRC 0.0960 | 52s
+epoch  29 | loss 0.01434 | val AUPRC 0.0948 | 51s

@@ -131,6 +131,11 @@ def _read_json(name: str) -> dict:
     return json.loads((PROC / name).read_text())
 
 
+def unseen_signals(stats: dict) -> list:
+    """Signals with NO training values in this scenario (e.g. EtCO2 in Hospital A)."""
+    return [v for v in stats["empty"] if v in SIGNALS]
+
+
 def load_split(scenario: str, part: str) -> pd.DataFrame:
     """Rows of one split part, NaNs filled with the training median and
     continuous features z-scored with training mean/std. Masks stay 0/1.
@@ -139,10 +144,23 @@ def load_split(scenario: str, part: str) -> pd.DataFrame:
     stats = _read_json(f"stats_{scenario}.json")
     df = _features()
     df = df[df["patient_id"].isin(ids)].reset_index(drop=True)
+    X = df[FEATURES].astype(np.float32)
 
-    X = df[FEATURES].astype(np.float32).fillna(pd.Series(stats["median"]))
+    # A signal never seen in training has no real mean/std (fallback 0/1), so its
+    # raw values (EtCO2 ~35) would become huge z-scores hitting untrained weights.
+    # Rule: treat it as NEVER measured in every part, exactly as training saw it.
+    unseen = unseen_signals(stats)
+    for v in unseen:
+        X[f"{v}_mask"] = 0
+        X[f"{v}_gap"] = np.log1p(np.clip(df["ICULOS"], 0, MAX_GAP))   # = "never measured" gap
+
+    X = X.fillna(pd.Series(stats["median"]))
     mean, std = pd.Series(stats["mean"]), pd.Series(stats["std"])
     X[ZSCORE_COLS] = ((X[ZSCORE_COLS] - mean[ZSCORE_COLS]) / std[ZSCORE_COLS]).astype(np.float32)
+
+    for v in unseen:                      # after z-scoring: value, change, context = 0
+        cols = [v, f"{v}_delta"] + [c for c in (f"{v}_max", f"{v}_min") if c in X]
+        X[cols] = 0.0                     # rolling features built from 0 are also 0
     return pd.concat([df[META], X], axis=1)
 
 

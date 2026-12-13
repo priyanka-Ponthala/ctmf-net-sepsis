@@ -35,12 +35,15 @@ Student project, built by one person. Code must stay **short, readable and well 
 3. GRU-D (Che et al., 2018): input decay toward the empirical mean and hidden-state decay from time gaps.
 4. **CTMF-Net (proposed)**:
    - Runs over the **whole ICU stay causally** (one-directional) and predicts **every hour** (sequence-to-sequence; loss masked on padding).
-   - Branch 1, Clinical Trajectory: values + deltas + context → Conv1D(k=3, causal padding, 64) → BatchNorm/ReLU → Conv1D(64) → GRU(64) → h_c.
-   - Branch 2, Measurement Pattern: feature-wise embedding of [mask, log time gap] per variable → GRU(64) → h_m.
-   - Adaptive gated fusion: g = sigmoid(W_g[h_c; h_m] + b_g); h = g·h_c + (1−g)·h_m. Gate values are saved for interpretability.
-   - Head: Linear(64→32) → ReLU → Dropout(0.2) → Linear(32→1) → sigmoid.
-   - Keep it small (about 100k parameters).
-- Training: AdamW, lr 1e-3 (also try 5e-4), weight decay 1e-4, grad clip 1.0, early stopping on validation AUPRC (patience 10), weighted patient sampling + focal loss (alpha 0.25, gamma 2). Fixed-size epochs so Colab runs take minutes. Save checkpoints.
+   - Branch 1, Clinical Trajectory: [values, deltas, context, static, 3-h rolling mean/std/diff of the 8 vitals] (113 inputs, same information as XGBoost) → Linear(64) → 2 × causal Conv1D(k=3, left padding only, 64, ReLU, dropout 0.1) → GRU(64) → h_c.
+     **No BatchNorm**: in training mode it computes statistics over the whole padded batch, including future hours and padding, which leaks across time.
+   - Branch 2, Measurement Pattern: feature-wise embedding: each of the 34 variables maps [mask, log1p(gap hours)] with its OWN Linear(2→8) + ReLU (one einsum; the ReLU stops it collapsing into the next layer) → concat (34·8) → Linear(64) + ReLU → GRU(64) → h_m.
+   - Adaptive gated fusion: g = sigmoid(W_g[h_c; h_m] + b_g) (64-dim, per hour); h = g·h_c + (1−g)·h_m. Gate values returned with `return_gate=True` for interpretability.
+   - Head: Linear(64→32) → ReLU → Dropout(0.2) → Linear(32→1) → logit per hour (sigmoid gives risk).
+   - Size: **110,577 parameters** (clinical-only 59,073; missingness-only 45,361; concat fusion has the same size as gate).
+   - Ablation flags (src/train.py): `--branch {both,clinical,missing}`, `--fusion {gate,concat}`, `--no_mask`, `--no_gap`, `--window N` (only the last N hours; zero padding before admission).
+- Training (src/train.py, same for GRU-D and CTMF-Net): AdamW, lr 1e-3 (also try 5e-4; choose lr per model by best **validation** AUPRC), weight decay 1e-4, grad clip 1.0, early stopping on validation AUPRC (patience 10), weighted patient sampling (~25% septic, 8000 patients per epoch) + focal loss (alpha 0.25, gamma 2), batch 64. Checkpoints in `checkpoints/<run name>_<scenario>.pt`.
+- Run names: each variant gets a unique name (e.g. `ctmf_net_clinical`, `ctmf_net_w12`) plus an optional `--tag` suffix (e.g. `--tag lr5e-4`), so checkpoints and predictions never overwrite each other. `--quick` (500 patients, 2 epochs) is a smoke test and writes to `results/runs_quick.csv` (git-ignored). Training logs go to `results/logs/`.
 
 ## Evaluation (src/evaluate.py)
 AUROC, AUPRC (main metric), precision, recall, F1, confusion matrix, PhysioNet Utility Score, ECE and Brier, patient-level bootstrap 95% CIs (1000 resamples). Threshold: maximise Utility Score on validation, same rule for every model.
@@ -66,7 +69,8 @@ src/  load_data.py  preprocess.py  flat_features.py  dataset.py
       train.py  evaluate.py  calibrate.py  alerts.py  explain.py
       evaluate_sepsis_score.py   (official)
 notebooks/  01_eda.ipynb  colab_train.ipynb
-results/  runs.csv  figures/
+results/  runs.csv  figures/  logs/   (predictions/ and runs_quick.csv git-ignored)
+checkpoints/                      (git-ignored)
 app/  dashboard.py
 ```
 
