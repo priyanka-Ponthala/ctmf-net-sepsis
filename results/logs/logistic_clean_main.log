@@ -1,0 +1,21 @@
+[main] fitted in 56s (116 iterations)
+[main] threshold 0.54 (val Utility 0.3554)
+[main] done in 257s
+auroc                      0.808515
+auprc                      0.101487
+precision                  0.060729
+recall                     0.644112
+f1                         0.110993
+utility                     0.36116
+ece                        0.345778
+brier                      0.172746
+tp                             2713
+fp                            41961
+fn                             1499
+tn                           187585
+auroc_ci       (0.791913, 0.825305)
+auprc_ci        (0.088419, 0.11964)
+utility_ci     (0.323333, 0.398782)
+threshold                      0.54
+val_utility                0.355378 
+

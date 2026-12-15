@@ -1,0 +1,34 @@
+device=cpu (threads=22) | patients train/val/test = 17285/3051/20000 | data loaded in 32s
+model=ctmf_net_lr5e-4_ema_clean | parameters=110,577
+epoch   1 | loss 0.03169 | val AUPRC 0.0193 * | 73s
+epoch   2 | loss 0.01946 | val AUPRC 0.0195 * | 78s
+epoch   3 | loss 0.01981 | val AUPRC 0.0213 * | 83s
+epoch   4 | loss 0.01944 | val AUPRC 0.0251 * | 78s
+epoch   5 | loss 0.01927 | val AUPRC 0.0314 * | 77s
+epoch   6 | loss 0.01830 | val AUPRC 0.0384 * | 60s
+epoch   7 | loss 0.01866 | val AUPRC 0.0447 * | 56s
+epoch   8 | loss 0.01848 | val AUPRC 0.0516 * | 55s
+epoch   9 | loss 0.01817 | val AUPRC 0.0580 * | 58s
+epoch  10 | loss 0.01864 | val AUPRC 0.0621 * | 58s
+epoch  11 | loss 0.01797 | val AUPRC 0.0732 * | 57s
+epoch  12 | loss 0.01813 | val AUPRC 0.0900 * | 57s
+epoch  13 | loss 0.01778 | val AUPRC 0.0972 * | 57s
+epoch  14 | loss 0.01790 | val AUPRC 0.1004 * | 86s
+epoch  15 | loss 0.01761 | val AUPRC 0.1013 * | 77s
+epoch  16 | loss 0.01689 | val AUPRC 0.1015 * | 75s
+epoch  17 | loss 0.01732 | val AUPRC 0.1004 | 76s
+epoch  18 | loss 0.01698 | val AUPRC 0.0991 | 88s
+epoch  19 | loss 0.01620 | val AUPRC 0.0976 | 114s
+epoch  20 | loss 0.01629 | val AUPRC 0.0964 | 81s
+epoch  21 | loss 0.01603 | val AUPRC 0.0950 | 76s
+epoch  22 | loss 0.01601 | val AUPRC 0.0930 | 70s
+epoch  23 | loss 0.01533 | val AUPRC 0.0916 | 72s
+epoch  24 | loss 0.01543 | val AUPRC 0.0902 | 80s
+epoch  25 | loss 0.01462 | val AUPRC 0.0887 | 75s
+epoch  26 | loss 0.01530 | val AUPRC 0.0875 | 82s
+early stopping: no improvement for 10 epochs
+
+best epoch 16 (val AUPRC 0.1015) | threshold 0.22 (val Utility 0.3299)
+TEST: auroc 0.7539 | auprc 0.0622 | utility 0.1827 | precision 0.0472 | recall 0.4457 | f1 0.0853
+95% CI: {"auroc_ci": [0.7399, 0.7675], "auprc_ci": [0.0548, 0.0722], "utility_ci": [0.1553, 0.2121]}
+total time 2416s | checkpoint checkpoints\ctmf_net_lr5e-4_ema_clean_cross_hospital.pt | row -> results\runs.csv

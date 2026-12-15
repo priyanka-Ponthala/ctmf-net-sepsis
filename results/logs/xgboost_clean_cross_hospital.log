@@ -1,0 +1,32 @@
+[cross_hospital] 83 trees (best val AUPRC 0.1312), scale_pos_weight 45.1, fitted in 34s
+[cross_hospital] threshold 0.45 (val Utility 0.4216)
+[cross_hospital] top 10 features by gain:
+TroponinI_gap           12025.9
+EtCO2_gap                3588.1
+FiO2_gap                 3512.2
+Unit2                    2811.2
+ICULOS                   2517.1
+Lactate_gap              2257.7
+Unit1                    2002.9
+Bilirubin_direct_gap     1347.5
+SBP_gap                  1341.7
+Temp                     1310.3
+[cross_hospital] done in 304s
+auroc                       0.77683
+auprc                      0.060284
+precision                  0.062537
+recall                     0.407514
+f1                         0.108434
+utility                    0.236332
+ece                        0.211204
+brier                      0.080406
+tp                             4393
+fp                            65853
+fn                             6387
+tn                           685362
+auroc_ci       (0.764901, 0.788531)
+auprc_ci        (0.05407, 0.067904)
+utility_ci     (0.211326, 0.262469)
+threshold                      0.45
+val_utility                0.421582 
+

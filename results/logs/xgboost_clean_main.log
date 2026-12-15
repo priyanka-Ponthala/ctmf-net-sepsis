@@ -1,0 +1,32 @@
+[main] 130 trees (best val AUPRC 0.1177), scale_pos_weight 54.7, fitted in 60s
+[main] threshold 0.52 (val Utility 0.3973)
+[main] top 10 features by gain:
+ICULOS              14633.2
+FiO2_gap             5420.4
+TroponinI_gap        3609.8
+EtCO2_mask           2177.7
+Temp                 2108.2
+EtCO2_std3h          2104.6
+PaCO2_gap            1817.0
+SBP_gap              1544.6
+Alkalinephos_gap     1451.6
+Resp_min             1374.1
+[main] done in 149s
+auroc                      0.833526
+auprc                      0.124308
+precision                  0.069863
+recall                     0.637939
+f1                         0.125934
+utility                    0.400714
+ece                        0.274971
+brier                      0.128862
+tp                             2687
+fp                            35774
+fn                             1525
+tn                           193772
+auroc_ci        (0.81796, 0.849568)
+auprc_ci       (0.108591, 0.145484)
+utility_ci     (0.361373, 0.435982)
+threshold                      0.52
+val_utility                0.397343 
+

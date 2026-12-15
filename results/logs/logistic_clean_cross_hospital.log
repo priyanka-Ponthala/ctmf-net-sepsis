@@ -1,0 +1,21 @@
+[cross_hospital] fitted in 32s (138 iterations)
+[cross_hospital] threshold 0.49 (val Utility 0.4119)
+[cross_hospital] done in 392s
+auroc                      0.699089
+auprc                      0.048501
+precision                  0.059666
+recall                     0.325325
+f1                         0.100838
+utility                    0.179239
+ece                        0.239644
+brier                      0.093659
+tp                             3507
+fp                            55270
+fn                             7273
+tn                           695945
+auroc_ci       (0.682996, 0.714625)
+auprc_ci       (0.043086, 0.056435)
+utility_ci     (0.156134, 0.202967)
+threshold                      0.49
+val_utility                0.411926 
+
