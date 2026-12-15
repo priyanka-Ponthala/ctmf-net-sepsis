@@ -1,0 +1,10 @@
+group,hours,patients,mean_g,q25,q75
+Septic patients,26186,440,0.569,0.5213,0.6165
+Non-septic patients,207572,5611,0.5281,0.4952,0.5531
+Inside useful window,6294,440,0.5677,0.518,0.6174
+Outside (all patients),227464,5931,0.5317,0.4962,0.5592
+Outside (septic patients only),19892,320,0.5694,0.5228,0.6161
+ICU hours 0-6,33359,5960,0.4924,0.4821,0.4976
+ICU hours 6-24,100462,6048,0.5139,0.4925,0.5292
+ICU hours 24-48,78683,4560,0.5544,0.5261,0.5797
+ICU hours 48+,21254,1365,0.6042,0.5824,0.6311

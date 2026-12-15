@@ -1,0 +1,51 @@
+Platt: risk = sigmoid(1.076 * logit(score) + -3.479)
+
+== xgboost_clean | cross_hospital | platt | TEST ==
+               before   after
+ECE            0.2112  0.0039
+Brier          0.0804  0.0137
+AUROC          0.7768  0.7768
+AUPRC          0.0603  0.0603
+mean risk      0.2254  0.0126
+observed rate  0.0141  0.0141
+Ranking (AUROC/AUPRC) unchanged: True
+Saved results\figures\calibration_xgboost_clean_cross_hospital.png
+Platt: risk = sigmoid(1.076 * logit(score) + -3.479)
+
+Validation grid (need septic_early_6h >= 0.689):
+ K  delta  alerts_per_1000h  false_per_true  septic_detected  septic_early_6h  utility
+ 3   0.05            85.868           9.099            0.851            0.725    0.154
+ 3   0.10            85.179           9.199            0.851            0.725    0.150
+ 3   0.20            85.111           9.212            0.851            0.725    0.150
+ 6   0.05            50.630           9.506            0.844            0.703    0.084
+ 6   0.10            49.452           9.750            0.844            0.703    0.079
+ 6   0.20            49.334           9.843            0.844            0.703    0.077
+ 9   0.05            38.460           9.914            0.840            0.591    0.057
+ 9   0.10            37.030          10.261            0.840            0.602    0.051
+ 9   0.20            36.786          10.391            0.840            0.610    0.048
+12   0.05            32.295          10.066            0.833            0.472    0.049
+12   0.10            30.613          10.934            0.833            0.457    0.037
+12   0.20            30.252          11.403            0.833            0.457    0.034
+
+Chosen on validation: threshold 0.0242 | medium >= 0.0416 | high (= critical) >= 0.1558 | K = 6 h | delta = 0.2
+
+== xgboost_clean | cross_hospital | TEST ==
+                        every_hour  prioritized
+alerts                   70246.000    16555.000
+alerts_per_1000h            92.187       21.726
+false_per_true               9.923       11.102
+false_per_patient_hour       0.084        0.020
+repeated_alert_rate          0.916        0.642
+septic_detected              0.586        0.580
+septic_early_3h              0.501        0.489
+septic_early_6h              0.398        0.384
+median_lead_h               11.000        8.000
+utility                      0.236        0.046
+
+Tiers of the prioritized alerts:
+        alerts  true_share
+prob                      
+low      10218       0.053
+medium    4832       0.116
+high      1505       0.174
+Saved results\alerts_xgboost_clean_cross_hospital.csv

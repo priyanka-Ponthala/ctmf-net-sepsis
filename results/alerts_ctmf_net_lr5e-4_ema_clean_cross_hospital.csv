@@ -1,0 +1,3 @@
+rule,alerts,alerts_per_1000h,false_per_true,false_per_patient_hour,repeated_alert_rate,septic_detected,septic_early_3h,septic_early_6h,median_lead_h,utility,threshold,medium,high,K,delta
+every_hour,101887.0,133.7109,13.4932,0.1245,0.8211,0.7496,0.6821,0.641,9.0,0.1827,0.0257,0.0455,0.1041,6,0.2
+prioritized,34890.0,45.7877,19.8548,0.0436,0.4775,0.7452,0.6743,0.6305,7.0,0.0113,0.0257,0.0455,0.1041,6,0.2

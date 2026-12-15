@@ -1,0 +1,64 @@
+
+== Gate | ctmf_net_lr5e-4_ema_clean (main, test) ==
+                         group  hours  patients  mean_g   q25   q75
+               Septic patients  26186       440   0.569 0.521 0.616
+           Non-septic patients 207572      5611   0.528 0.495 0.553
+          Inside useful window   6294       440   0.568 0.518 0.617
+        Outside (all patients) 227464      5931   0.532 0.496 0.559
+Outside (septic patients only)  19892       320   0.569 0.523 0.616
+                 ICU hours 0-6  33359      5960   0.492 0.482 0.498
+                ICU hours 6-24 100462      6048   0.514 0.493 0.529
+               ICU hours 24-48  78683      4560   0.554 0.526 0.580
+                 ICU hours 48+  21254      1365   0.604 0.582 0.631
+  SHAP: 25 patients done
+  SHAP: 50 patients done
+  SHAP: 75 patients done
+  SHAP: 100 patients done
+  SHAP: 125 patients done
+  SHAP: 150 patients done
+  SHAP: 175 patients done
+  SHAP: 200 patients done
+  SHAP: 225 patients done
+  SHAP: 250 patients done
+  SHAP: 275 patients done
+  SHAP: 300 patients done
+
+== SHAP | ctmf_net_lr5e-4_ema_clean (main, test) | 300 patients, 150 septic ==
+    feature subgroup               group  importance  mean_shap_septic  mean_shap_nonseptic
+         HR   values     clinical values      0.0098            0.0038              -0.0021
+   FiO2_gap     gaps measurement pattern      0.0079            0.0053              -0.0029
+        WBC   values     clinical values      0.0077            0.0022              -0.0001
+        BUN   values     clinical values      0.0075            0.0024              -0.0007
+     HR_min  context     clinical values      0.0074           -0.0017               0.0009
+   Temp_max  context     clinical values      0.0073            0.0029              -0.0014
+Temp_mean3h  rolling     clinical values      0.0070            0.0028              -0.0007
+  Potassium   values     clinical values      0.0065           -0.0004              -0.0011
+     pH_gap     gaps measurement pattern      0.0064            0.0046              -0.0015
+    WBC_max  context     clinical values      0.0064            0.0016               0.0001
+   Resp_min  context     clinical values      0.0063           -0.0000              -0.0014
+    WBC_min  context     clinical values      0.0063           -0.0007               0.0004
+    MAP_min  context     clinical values      0.0053            0.0013              -0.0005
+      Unit2   static     clinical values      0.0052            0.0004               0.0000
+  HR_mean3h  rolling     clinical values      0.0043            0.0015              -0.0007
+       Temp   values     clinical values      0.0043            0.0026              -0.0006
+ MAP_mean3h  rolling     clinical values      0.0040            0.0011               0.0001
+        Age   static     clinical values      0.0037           -0.0004              -0.0000
+    SBP_gap     gaps measurement pattern      0.0036            0.0007               0.0004
+Glucose_gap     gaps measurement pattern      0.0035           -0.0015               0.0009
+
+Share per input type (%):
+group                subgroup
+clinical values      values      31.1
+                     context     20.1
+                     rolling     17.4
+measurement pattern  gaps        17.3
+clinical values      static       6.0
+                     deltas       5.0
+measurement pattern  masks        3.0
+
+Share per group (%):
+group
+clinical values        79.7
+measurement pattern    20.3
+
+Add-up check: |sum of SHAP - (risk - background risk)| mean 0.0052, typical |risk - background risk| 0.0549, correlation 0.995
