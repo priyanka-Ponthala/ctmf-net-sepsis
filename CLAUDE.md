@@ -22,12 +22,18 @@ Student project, built by one person. Code must stay **short, readable and well 
 6. Fixed random seeds. Every experiment appends one row to `results/runs.csv`.
 
 ## Preprocessing (src/preprocess.py)
+- **Cleaning first** (`clean_values`, before any feature): values outside the plausible range become NaN (= not measured). Ranges are wide, fixed medical knowledge, not fitted on data; `RANGES` in the code is the source. Counts per variable: `results/cleaning_report.csv` (1,719 of 10.5M values removed, mostly Resp, FiO2, O2Sat).
+  - Vitals: HR 20–300, O2Sat 50–100, Temp 25–45 °C, SBP 40–300, MAP 20–250, DBP 10–200, Resp 2–80, EtCO2 5–100.
+  - Blood gas: BaseExcess −40–40, HCO3 2–60, FiO2 0.21–1.0, pH 6.5–8.0, PaCO2 10–150, SaO2 20–100, Lactate 0.1–30.
+  - Chemistry: AST 1–20000, BUN 1–250, Alkalinephos 5–3000, Calcium 0.5–20 (data mixes ionised ~1 and total ~8), Chloride 60–150, Creatinine 0.1–25, Bilirubin_direct 0–50, Bilirubin_total 0–60, Glucose 10–1000, Magnesium 0.5–10, Phosphate 0.2–20, Potassium 1.5–12, TroponinI 0–500.
+  - Blood count / clotting: Hct 5–70, Hgb 2–25, PTT 10–250, WBC 0–500, Fibrinogen 20–2000, Platelets 1–2000.
+- **Signals with no training values** (main: none; cross_hospital: EtCO2) are treated as never measured in every part: mask 0, gap = hours since admission, value/delta/rolling 0.
 - Observation mask M[t,f] = 1 if variable f was measured at hour t (34 vitals and labs).
 - Time gap D[t,f] = hours since f was last measured (0 if measured now; hours since admission if never), clipped at 72, then log1p.
 - Imputation: forward-fill within patient, then training-set median.
 - Change (delta) features: value minus its previous measured value.
 - Patient-context features (since admission): running max/min of key vitals and labs (HR, Resp, Temp, MAP, Lactate, WBC, Creatinine), count of labs measured so far, ICULOS.
-- z-score using training statistics only. Save processed data once to `data/processed/`.
+- z-score using training statistics only; delta mean/std use measured hours only (unmeasured hours are all 0 and would shrink the std); z capped at ±20. Save processed data once to `data/processed/`.
 
 ## Models (all on the same splits)
 1. Logistic Regression: flat features (last values, masks, gaps, 3-h rolling mean/std/diff, context features), class_weight balanced.

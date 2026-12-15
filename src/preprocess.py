@@ -1,6 +1,7 @@
 """Preprocessing: patient splits, causal features, training-only statistics.
 
 Pipeline (run once:  python src/preprocess.py)
+  0. clean_values()       impossible values -> NaN       -> results/cleaning_report.csv
   1. engineer_features()  per-patient, causal features  -> features.parquet
   2. make_splits()        patient-level splits           -> splits.json
   3. fit_stats()          medians / means / stds fitted on TRAINING
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
 SEED = 42
 MAX_GAP = 72  # hours; longer gaps carry no extra information
+Z_CLIP = 20   # cap on |z|: real but extreme values (WBC 400 in leukaemia) stay "very high" without dominating
 
 VITALS = ["HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp", "EtCO2"]
 LABS = ["BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "AST", "BUN",
@@ -32,6 +34,23 @@ LABS = ["BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "AST", "BUN",
         "Bilirubin_total", "TroponinI", "Hct", "Hgb", "PTT", "WBC",
         "Fibrinogen", "Platelets"]
 SIGNALS = VITALS + LABS                                   # 34 time-varying signals
+
+# Plausible range (low, high) per signal, in the dataset's units. Deliberately WIDE:
+# very sick patients have extreme but real values, so we only remove what a living
+# patient cannot have (typing / unit / sensor errors, e.g. FiO2 = 4000 or -50).
+# Fixed medical knowledge, not fitted on data -> no leakage between splits.
+RANGES = {
+    "HR": (20, 300), "O2Sat": (50, 100), "Temp": (25, 45), "SBP": (40, 300),
+    "MAP": (20, 250), "DBP": (10, 200), "Resp": (2, 80), "EtCO2": (5, 100),
+    "BaseExcess": (-40, 40), "HCO3": (2, 60), "FiO2": (0.21, 1.0), "pH": (6.5, 8.0),
+    "PaCO2": (10, 150), "SaO2": (20, 100), "AST": (1, 20000), "BUN": (1, 250),
+    "Alkalinephos": (5, 3000), "Calcium": (0.5, 20),      # ~1 = ionised (mmol/L), ~8 = total (mg/dL)
+    "Chloride": (60, 150), "Creatinine": (0.1, 25), "Bilirubin_direct": (0, 50),
+    "Glucose": (10, 1000), "Lactate": (0.1, 30), "Magnesium": (0.5, 10),
+    "Phosphate": (0.2, 20), "Potassium": (1.5, 12), "Bilirubin_total": (0, 60),
+    "TroponinI": (0, 500), "Hct": (5, 70), "Hgb": (2, 25), "PTT": (10, 250),
+    "WBC": (0, 500), "Fibrinogen": (20, 2000), "Platelets": (1, 2000),
+}
 KEY_VARS = ["HR", "Resp", "Temp", "MAP", "Lactate", "WBC", "Creatinine"]
 STATIC = ["Age", "Gender", "Unit1", "Unit2", "HospAdmTime", "ICULOS"]
 BINARY = ["Gender", "Unit1", "Unit2"]                     # 0/1: filled, not z-scored
@@ -46,6 +65,23 @@ FEATURE_GROUPS = {"values": SIGNALS, "masks": MASKS, "gaps": GAPS,
 FEATURES = [c for cols in FEATURE_GROUPS.values() for c in cols]
 FILL_COLS = SIGNALS + CONTEXT + STATIC                    # the only columns that can be NaN
 ZSCORE_COLS = [c for c in FEATURES if c not in MASKS and c not in BINARY]
+
+
+# ---------------------------------------------------------------- 0. cleaning
+def clean_values(raw: pd.DataFrame) -> tuple:
+    """Values outside RANGES become NaN = "not measured", so the mask, gap and
+    forward-fill ignore them too. Returns (cleaned table, report per variable)."""
+    raw, rows = raw.copy(), []
+    for v in SIGNALS:
+        low, high = RANGES[v]
+        below, above = raw[v] < low, raw[v] > high        # NaN compares False -> stays NaN
+        measured = int(raw[v].notna().sum())
+        removed = int(below.sum() + above.sum())
+        rows.append({"variable": v, "low": low, "high": high, "measured": measured,
+                     "below": int(below.sum()), "above": int(above.sum()), "removed": removed,
+                     "removed_pct": round(100 * removed / measured, 4)})
+        raw.loc[below | above, v] = np.nan
+    return raw, pd.DataFrame(rows)
 
 
 # ---------------------------------------------------------------- 1. features
@@ -112,7 +148,11 @@ def fit_stats(feats: pd.DataFrame, train_ids: list) -> dict:
     Mean/std use observed values only, so rare labs are not squashed by the fill."""
     tr = feats[feats["patient_id"].isin(train_ids)]
     median = tr[FILL_COLS].median()
-    mean, std = tr[ZSCORE_COLS].mean(), tr[ZSCORE_COLS].std()
+    z = tr[ZSCORE_COLS].copy()
+    # A delta is 0 in every hour without a new measurement. Counting those zeros gives a
+    # tiny std and turns any real lab change into a z-score of 100+, so skip them.
+    z[DELTAS] = z[DELTAS].where(tr[MASKS].to_numpy(bool))
+    mean, std = z.mean(), z.std()
     empty = median.index[median.isna()].tolist()          # no training values at all
     constant = std.index[(std < 1e-8) & std.notna()].tolist()
     return {"median": median.fillna(0).astype(float).to_dict(),
@@ -157,6 +197,7 @@ def load_split(scenario: str, part: str) -> pd.DataFrame:
     X = X.fillna(pd.Series(stats["median"]))
     mean, std = pd.Series(stats["mean"]), pd.Series(stats["std"])
     X[ZSCORE_COLS] = ((X[ZSCORE_COLS] - mean[ZSCORE_COLS]) / std[ZSCORE_COLS]).astype(np.float32)
+    X[ZSCORE_COLS] = X[ZSCORE_COLS].clip(-Z_CLIP, Z_CLIP)
 
     for v in unseen:                      # after z-scoring: value, change, context = 0
         cols = [v, f"{v}_delta"] + [c for c in (f"{v}_max", f"{v}_min") if c in X]
@@ -188,7 +229,11 @@ def check_leakage(raw: pd.DataFrame, n: int = 5) -> None:
 
 
 def main() -> None:
-    raw = pd.read_parquet(PROC / "all_patients.parquet")
+    raw, report = clean_values(pd.read_parquet(PROC / "all_patients.parquet"))
+    report.to_csv(ROOT / "results" / "cleaning_report.csv", index=False)
+    print("== Cleaning: values outside the plausible range -> NaN ==")
+    print(report.to_string(index=False))
+    print(f"Total removed: {report['removed'].sum():,} of {report['measured'].sum():,} measurements\n")
 
     feats = engineer_features(raw)
     feats.to_parquet(PROC / "features.parquet", index=False)
@@ -199,8 +244,8 @@ def main() -> None:
     for scenario in splits:
         stats = fit_stats(feats, splits[scenario]["train"])
         (PROC / f"stats_{scenario}.json").write_text(json.dumps(stats, indent=1))
-        if stats["empty"]:
-            print(f"WARNING [{scenario}] no training values -> median 0, mean 0, std 1: {stats['empty']}")
+        print(f"[{scenario}] signals with no training values -> treated as never measured: "
+              f"{unseen_signals(stats) or 'none'}")
         if stats["constant"]:
             print(f"WARNING [{scenario}] constant in training -> std set to 1: {stats['constant']}")
 
@@ -221,7 +266,11 @@ def main() -> None:
             print(f"  {scenario:15s} {part:5s}: {len(septic):6,} patients {hosp}, "
                   f"{int(septic.sum()):5,} septic ({100 * septic.mean():.2f}%), "
                   f"{len(d):9,} rows, all finite: {finite}")
-            assert finite
+            z = d[ZSCORE_COLS].abs()
+            at_cap = (z >= Z_CLIP).sum()
+            top = at_cap[at_cap > 0].sort_values(ascending=False).head(4).to_dict()
+            print(f"      max |z| {z.max().max():.1f}; capped at {Z_CLIP}: {at_cap.sum():,} of {z.size:,} values, most in {top}")
+            assert finite and z.max().max() <= Z_CLIP
 
     print("\n== Leakage test (features at hour t use only hours <= t) ==")
     check_leakage(raw)

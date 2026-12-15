@@ -6,7 +6,7 @@ when it has not improved for 50 rounds (early stopping = no overfitting by
 "too many trees"). scale_pos_weight = negatives/positives plays the role of
 class_weight="balanced" in Logistic Regression.
 
-Run from project root:  python -m src.models.xgb [--n_boot 1000]
+Run from project root:  python -m src.models.xgb [--n_boot 1000] [--tag clean]
 """
 import argparse
 import time
@@ -29,7 +29,7 @@ def predictions(model, df: pd.DataFrame) -> pd.DataFrame:
     return prediction_table(df, model.predict_proba(df[FLAT_FEATURES])[:, 1])
 
 
-def plot_importance(model, scenario: str, top: int = 20) -> pd.Series:
+def plot_importance(model, scenario: str, tag: str = "", top: int = 20) -> pd.Series:
     """Top features by gain = average loss reduction when a tree splits on that feature."""
     gain = pd.Series(model.get_booster().get_score(importance_type="gain")).sort_values(ascending=False)
     shown = gain.head(top)[::-1]                              # largest at the top of the chart
@@ -41,12 +41,13 @@ def plot_importance(model, scenario: str, top: int = 20) -> pd.Series:
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="x", color="#e7e7e7"); ax.set_axisbelow(True)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / f"xgb_feature_importance_{scenario}.png", dpi=150)
+    fig.savefig(FIG_DIR / f"xgb_feature_importance_{scenario}{'_' + tag if tag else ''}.png", dpi=150)
     plt.close(fig)
     return gain
 
 
-def run(scenario: str, n_boot: int) -> dict:
+def run(scenario: str, n_boot: int, tag: str = "") -> dict:
+    name = f"xgboost_{tag}" if tag else "xgboost"             # tag keeps old runs and files apart
     start = time.time()
     train, val, test = (load_flat(scenario, part) for part in ("train", "val", "test"))
     y = train["SepsisLabel"]
@@ -63,12 +64,12 @@ def run(scenario: str, n_boot: int) -> dict:
     threshold, val_utility = choose_threshold(val_pred)
     print(f"[{scenario}] threshold {threshold:.2f} (val Utility {val_utility:.4f})")
 
-    gain = plot_importance(model, scenario)
+    gain = plot_importance(model, scenario, tag)
     print(f"[{scenario}] top 10 features by gain:\n{gain.head(10).round(1).to_string()}")
 
-    settings = {**PARAMS, "scale_pos_weight": round(spw, 2), "best_trees": trees,
+    settings = {**PARAMS, "tag": tag, "scale_pos_weight": round(spw, 2), "best_trees": trees,
                 "features": len(FLAT_FEATURES)}
-    metrics = save_run("xgboost", scenario, settings, threshold, predictions(model, test), val_pred, n_boot)
+    metrics = save_run(name, scenario, settings, threshold, predictions(model, test), val_pred, n_boot)
     metrics.update(threshold=threshold, val_utility=val_utility)
     print(f"[{scenario}] done in {time.time() - start:.0f}s")
     return metrics
@@ -78,7 +79,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--n_boot", type=int, default=1000)
     parser.add_argument("--scenarios", nargs="+", default=["main", "cross_hospital"])
+    parser.add_argument("--tag", default="", help="suffix for the run name, e.g. clean")
     args = parser.parse_args()
     for s in args.scenarios:
-        m = run(s, args.n_boot)
+        m = run(s, args.n_boot, args.tag)
         print(pd.Series(m).to_string(), "\n")
