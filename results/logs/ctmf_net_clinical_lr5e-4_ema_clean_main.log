@@ -1,0 +1,39 @@
+device=cpu (threads=22) | patients train/val/test = 28235/6050/6051 | data loaded in 57s
+model=ctmf_net_clinical_lr5e-4_ema_clean | parameters=59,073
+epoch   1 | loss 0.03344 | val AUPRC 0.0149 * | 76s
+epoch   2 | loss 0.02000 | val AUPRC 0.0169 * | 75s
+epoch   3 | loss 0.02034 | val AUPRC 0.0207 * | 78s
+epoch   4 | loss 0.01985 | val AUPRC 0.0252 * | 82s
+epoch   5 | loss 0.01921 | val AUPRC 0.0296 * | 85s
+epoch   6 | loss 0.01908 | val AUPRC 0.0337 * | 82s
+epoch   7 | loss 0.02001 | val AUPRC 0.0377 * | 74s
+epoch   8 | loss 0.01930 | val AUPRC 0.0409 * | 74s
+epoch   9 | loss 0.01972 | val AUPRC 0.0451 * | 75s
+epoch  10 | loss 0.01930 | val AUPRC 0.0547 * | 73s
+epoch  11 | loss 0.01854 | val AUPRC 0.0634 * | 75s
+epoch  12 | loss 0.01884 | val AUPRC 0.0696 * | 74s
+epoch  13 | loss 0.01827 | val AUPRC 0.0733 * | 77s
+epoch  14 | loss 0.01849 | val AUPRC 0.0758 * | 72s
+epoch  15 | loss 0.01851 | val AUPRC 0.0773 * | 71s
+epoch  16 | loss 0.01844 | val AUPRC 0.0785 * | 74s
+epoch  17 | loss 0.01826 | val AUPRC 0.0801 * | 72s
+epoch  18 | loss 0.01811 | val AUPRC 0.0808 * | 72s
+epoch  19 | loss 0.01769 | val AUPRC 0.0811 * | 78s
+epoch  20 | loss 0.01798 | val AUPRC 0.0816 * | 73s
+epoch  21 | loss 0.01805 | val AUPRC 0.0817 * | 75s
+epoch  22 | loss 0.01740 | val AUPRC 0.0814 | 76s
+epoch  23 | loss 0.01849 | val AUPRC 0.0809 | 71s
+epoch  24 | loss 0.01695 | val AUPRC 0.0805 | 76s
+epoch  25 | loss 0.01718 | val AUPRC 0.0796 | 75s
+epoch  26 | loss 0.01702 | val AUPRC 0.0786 | 74s
+epoch  27 | loss 0.01700 | val AUPRC 0.0777 | 74s
+epoch  28 | loss 0.01694 | val AUPRC 0.0767 | 71s
+epoch  29 | loss 0.01630 | val AUPRC 0.0756 | 74s
+epoch  30 | loss 0.01666 | val AUPRC 0.0745 | 76s
+epoch  31 | loss 0.01623 | val AUPRC 0.0736 | 80s
+early stopping: no improvement for 10 epochs
+
+best epoch 21 (val AUPRC 0.0817) | threshold 0.21 (val Utility 0.3137)
+TEST: auroc 0.7871 | auprc 0.0854 | utility 0.3113 | precision 0.0546 | recall 0.6099 | f1 0.1002
+95% CI: {"auroc_ci": [0.7682, 0.8069], "auprc_ci": [0.0735, 0.1001], "utility_ci": [0.2664, 0.3546]}
+total time 2683s | checkpoint checkpoints\ctmf_net_clinical_lr5e-4_ema_clean_main.pt | row -> results\runs.csv

@@ -1,0 +1,8 @@
+2026-12-20 11:34:18 queue started (PID 107)
+2026-12-20 12:19:31 1. ctmf_net_clinical_lr5e-4_ema_clean main exit 0
+2026-12-20 13:00:14 2. ctmf_net_missing_lr5e-4_ema_clean main exit 0
+2026-12-20 14:20:38 3. ctmf_net_concat_lr5e-4_ema_clean main exit 0
+2026-12-20 15:30:43 4. ctmf_net_nomask_lr5e-4_ema_clean main exit 0
+2026-12-20 16:43:52 5. ctmf_net_nogap_lr5e-4_ema_clean main exit 0
+2026-12-20 17:33:30 6. ctmf_net_clinical_lr5e-4_ema_clean cross_hospital exit 0
+2026-12-20 18:33:48 7. ctmf_net_missing_lr5e-4_ema_clean cross_hospital exit 0
