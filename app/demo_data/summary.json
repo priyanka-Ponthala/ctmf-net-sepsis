@@ -1,0 +1,3386 @@
+{
+ "run": "ctmf_net_lr5e-4_ema_clean",
+ "settings": {
+  "threshold": 0.0318,
+  "medium": 0.0539,
+  "high": 0.1128,
+  "K": 6.0,
+  "delta": 0.2
+ },
+ "models": {
+  "main": [
+   {
+    "run": "logistic_clean",
+    "name": "Logistic Regression",
+    "auroc": 0.8085,
+    "auroc_lo": 0.7919,
+    "auroc_hi": 0.8253,
+    "auprc": 0.1015,
+    "auprc_lo": 0.0884,
+    "auprc_hi": 0.1196,
+    "f1": 0.111,
+    "utility": 0.3612,
+    "utility_lo": 0.3233,
+    "utility_hi": 0.3988,
+    "precision": 0.0607,
+    "recall": 0.6441
+   },
+   {
+    "run": "xgboost_clean",
+    "name": "XGBoost",
+    "auroc": 0.8335,
+    "auroc_lo": 0.818,
+    "auroc_hi": 0.8496,
+    "auprc": 0.1243,
+    "auprc_lo": 0.1086,
+    "auprc_hi": 0.1455,
+    "f1": 0.1259,
+    "utility": 0.4007,
+    "utility_lo": 0.3614,
+    "utility_hi": 0.436,
+    "precision": 0.0699,
+    "recall": 0.6379
+   },
+   {
+    "run": "gru_d_lr5e-4_ema_clean",
+    "name": "GRU-D",
+    "auroc": 0.8125,
+    "auroc_lo": 0.7962,
+    "auroc_hi": 0.8293,
+    "auprc": 0.0965,
+    "auprc_lo": 0.0822,
+    "auprc_hi": 0.1156,
+    "f1": 0.1061,
+    "utility": 0.3466,
+    "utility_lo": 0.3032,
+    "utility_hi": 0.387,
+    "precision": 0.0577,
+    "recall": 0.661
+   },
+   {
+    "run": "ctmf_net_lr5e-4_ema_clean",
+    "name": "CTMF-Net",
+    "auroc": 0.811,
+    "auroc_lo": 0.795,
+    "auroc_hi": 0.8278,
+    "auprc": 0.0986,
+    "auprc_lo": 0.084,
+    "auprc_hi": 0.1163,
+    "f1": 0.1203,
+    "utility": 0.3575,
+    "utility_lo": 0.3186,
+    "utility_hi": 0.3932,
+    "precision": 0.0669,
+    "recall": 0.5907
+   },
+   {
+    "run": "ens_ctmf_xgb_clean",
+    "name": "CTMF-Net + XGBoost",
+    "auroc": 0.8378,
+    "auroc_lo": 0.823,
+    "auroc_hi": 0.8534,
+    "auprc": 0.1311,
+    "auprc_lo": 0.1142,
+    "auprc_hi": 0.1528,
+    "f1": 0.1186,
+    "utility": 0.4055,
+    "utility_lo": 0.3658,
+    "utility_hi": 0.441,
+    "precision": 0.065,
+    "recall": 0.6795
+   }
+  ],
+  "cross_hospital": [
+   {
+    "run": "logistic_clean",
+    "name": "Logistic Regression",
+    "auroc": 0.6991,
+    "auroc_lo": 0.683,
+    "auroc_hi": 0.7146,
+    "auprc": 0.0485,
+    "auprc_lo": 0.0431,
+    "auprc_hi": 0.0564,
+    "f1": 0.1008,
+    "utility": 0.1792,
+    "utility_lo": 0.1561,
+    "utility_hi": 0.203,
+    "precision": 0.0597,
+    "recall": 0.3253
+   },
+   {
+    "run": "xgboost_clean",
+    "name": "XGBoost",
+    "auroc": 0.7768,
+    "auroc_lo": 0.7649,
+    "auroc_hi": 0.7885,
+    "auprc": 0.0603,
+    "auprc_lo": 0.0541,
+    "auprc_hi": 0.0679,
+    "f1": 0.1084,
+    "utility": 0.2363,
+    "utility_lo": 0.2113,
+    "utility_hi": 0.2625,
+    "precision": 0.0625,
+    "recall": 0.4075
+   },
+   {
+    "run": "gru_d_lr5e-4_ema_clean",
+    "name": "GRU-D",
+    "auroc": 0.7737,
+    "auroc_lo": 0.7625,
+    "auroc_hi": 0.7854,
+    "auprc": 0.0542,
+    "auprc_lo": 0.0489,
+    "auprc_hi": 0.0604,
+    "f1": 0.0718,
+    "utility": 0.1663,
+    "utility_lo": 0.1331,
+    "utility_hi": 0.1987,
+    "precision": 0.0381,
+    "recall": 0.6235
+   },
+   {
+    "run": "ctmf_net_lr5e-4_ema_clean",
+    "name": "CTMF-Net",
+    "auroc": 0.7539,
+    "auroc_lo": 0.7399,
+    "auroc_hi": 0.7675,
+    "auprc": 0.0622,
+    "auprc_lo": 0.0548,
+    "auprc_hi": 0.0722,
+    "f1": 0.0853,
+    "utility": 0.1827,
+    "utility_lo": 0.1553,
+    "utility_hi": 0.2121,
+    "precision": 0.0472,
+    "recall": 0.4457
+   },
+   {
+    "run": "ens_ctmf_xgb_clean",
+    "name": "CTMF-Net + XGBoost",
+    "auroc": 0.7843,
+    "auroc_lo": 0.7729,
+    "auroc_hi": 0.7959,
+    "auprc": 0.0626,
+    "auprc_lo": 0.0563,
+    "auprc_hi": 0.0706,
+    "f1": 0.1112,
+    "utility": 0.2484,
+    "utility_lo": 0.2242,
+    "utility_hi": 0.2748,
+    "precision": 0.0641,
+    "recall": 0.419
+   }
+  ]
+ },
+ "alerts": {
+  "main": {
+   "CTMF-Net": [
+    {
+     "rule": "every_hour",
+     "alerts": 37165.0,
+     "alerts_per_1000h": 158.9892,
+     "false_per_true": 9.3236,
+     "false_per_patient_hour": 0.1436,
+     "repeated_alert_rate": 0.9286,
+     "septic_detected": 0.8114,
+     "septic_early_3h": 0.6909,
+     "septic_early_6h": 0.575,
+     "median_lead_h": 11.0,
+     "utility": 0.3575,
+     "threshold": 0.0318,
+     "medium": 0.0539,
+     "high": 0.1128,
+     "K": 6,
+     "delta": 0.2
+    },
+    {
+     "rule": "prioritized",
+     "alerts": 8843.0,
+     "alerts_per_1000h": 37.8297,
+     "false_per_true": 10.2793,
+     "false_per_patient_hour": 0.0345,
+     "repeated_alert_rate": 0.7001,
+     "septic_detected": 0.8068,
+     "septic_early_3h": 0.6818,
+     "septic_early_6h": 0.5636,
+     "median_lead_h": 8.0,
+     "utility": 0.0714,
+     "threshold": 0.0318,
+     "medium": 0.0539,
+     "high": 0.1128,
+     "K": 6,
+     "delta": 0.2
+    }
+   ],
+   "XGBoost": [
+    {
+     "rule": "every_hour",
+     "alerts": 38461.0,
+     "alerts_per_1000h": 164.5334,
+     "false_per_true": 8.7173,
+     "false_per_patient_hour": 0.1476,
+     "repeated_alert_rate": 0.9357,
+     "septic_detected": 0.8273,
+     "septic_early_3h": 0.7273,
+     "septic_early_6h": 0.6318,
+     "median_lead_h": 12.0,
+     "utility": 0.4007,
+     "threshold": 0.0271,
+     "medium": 0.0481,
+     "high": 0.1454,
+     "K": 6,
+     "delta": 0.2
+    },
+    {
+     "rule": "prioritized",
+     "alerts": 8884.0,
+     "alerts_per_1000h": 38.0051,
+     "false_per_true": 9.7424,
+     "false_per_patient_hour": 0.0345,
+     "repeated_alert_rate": 0.7217,
+     "septic_detected": 0.825,
+     "septic_early_3h": 0.725,
+     "septic_early_6h": 0.6227,
+     "median_lead_h": 8.0,
+     "utility": 0.0764,
+     "threshold": 0.0271,
+     "medium": 0.0481,
+     "high": 0.1454,
+     "K": 6,
+     "delta": 0.2
+    }
+   ]
+  },
+  "cross_hospital": {
+   "CTMF-Net": [
+    {
+     "rule": "every_hour",
+     "alerts": 101887.0,
+     "alerts_per_1000h": 133.7109,
+     "false_per_true": 13.4932,
+     "false_per_patient_hour": 0.1245,
+     "repeated_alert_rate": 0.8211,
+     "septic_detected": 0.7496,
+     "septic_early_3h": 0.6821,
+     "septic_early_6h": 0.641,
+     "median_lead_h": 9.0,
+     "utility": 0.1827,
+     "threshold": 0.0257,
+     "medium": 0.0455,
+     "high": 0.1041,
+     "K": 6,
+     "delta": 0.2
+    },
+    {
+     "rule": "prioritized",
+     "alerts": 34890.0,
+     "alerts_per_1000h": 45.7877,
+     "false_per_true": 19.8548,
+     "false_per_patient_hour": 0.0436,
+     "repeated_alert_rate": 0.4775,
+     "septic_detected": 0.7452,
+     "septic_early_3h": 0.6743,
+     "septic_early_6h": 0.6305,
+     "median_lead_h": 7.0,
+     "utility": 0.0113,
+     "threshold": 0.0257,
+     "medium": 0.0455,
+     "high": 0.1041,
+     "K": 6,
+     "delta": 0.2
+    }
+   ],
+   "XGBoost": [
+    {
+     "rule": "every_hour",
+     "alerts": 70246.0,
+     "alerts_per_1000h": 92.187,
+     "false_per_true": 9.923,
+     "false_per_patient_hour": 0.0837,
+     "repeated_alert_rate": 0.9156,
+     "septic_detected": 0.5858,
+     "septic_early_3h": 0.5009,
+     "septic_early_6h": 0.3975,
+     "median_lead_h": 11.0,
+     "utility": 0.2363,
+     "threshold": 0.0242,
+     "medium": 0.0416,
+     "high": 0.1558,
+     "K": 6,
+     "delta": 0.2
+    },
+    {
+     "rule": "prioritized",
+     "alerts": 16555.0,
+     "alerts_per_1000h": 21.7259,
+     "false_per_true": 11.1016,
+     "false_per_patient_hour": 0.0199,
+     "repeated_alert_rate": 0.6417,
+     "septic_detected": 0.5797,
+     "septic_early_3h": 0.4895,
+     "septic_early_6h": 0.3835,
+     "median_lead_h": 8.0,
+     "utility": 0.0455,
+     "threshold": 0.0242,
+     "medium": 0.0416,
+     "high": 0.1558,
+     "K": 6,
+     "delta": 0.2
+    }
+   ]
+  }
+ },
+ "gate": {
+  "main": [
+   {
+    "group": "Septic patients",
+    "hours": 26186,
+    "patients": 440,
+    "mean_g": 0.569,
+    "q25": 0.5213,
+    "q75": 0.6165
+   },
+   {
+    "group": "Non-septic patients",
+    "hours": 207572,
+    "patients": 5611,
+    "mean_g": 0.5281,
+    "q25": 0.4952,
+    "q75": 0.5531
+   },
+   {
+    "group": "Inside useful window",
+    "hours": 6294,
+    "patients": 440,
+    "mean_g": 0.5677,
+    "q25": 0.518,
+    "q75": 0.6174
+   },
+   {
+    "group": "Outside (all patients)",
+    "hours": 227464,
+    "patients": 5931,
+    "mean_g": 0.5317,
+    "q25": 0.4962,
+    "q75": 0.5592
+   },
+   {
+    "group": "Outside (septic patients only)",
+    "hours": 19892,
+    "patients": 320,
+    "mean_g": 0.5694,
+    "q25": 0.5228,
+    "q75": 0.6161
+   },
+   {
+    "group": "ICU hours 0-6",
+    "hours": 33359,
+    "patients": 5960,
+    "mean_g": 0.4924,
+    "q25": 0.4821,
+    "q75": 0.4976
+   },
+   {
+    "group": "ICU hours 6-24",
+    "hours": 100462,
+    "patients": 6048,
+    "mean_g": 0.5139,
+    "q25": 0.4925,
+    "q75": 0.5292
+   },
+   {
+    "group": "ICU hours 24-48",
+    "hours": 78683,
+    "patients": 4560,
+    "mean_g": 0.5544,
+    "q25": 0.5261,
+    "q75": 0.5797
+   },
+   {
+    "group": "ICU hours 48+",
+    "hours": 21254,
+    "patients": 1365,
+    "mean_g": 0.6042,
+    "q25": 0.5824,
+    "q75": 0.6311
+   }
+  ],
+  "cross_hospital": [
+   {
+    "group": "Septic patients",
+    "hours": 67446,
+    "patients": 1142,
+    "mean_g": 0.5829,
+    "q25": 0.5446,
+    "q75": 0.6231
+   },
+   {
+    "group": "Non-septic patients",
+    "hours": 694549,
+    "patients": 18858,
+    "mean_g": 0.5536,
+    "q25": 0.5333,
+    "q75": 0.5676
+   },
+   {
+    "group": "Inside useful window",
+    "hours": 15965,
+    "patients": 1142,
+    "mean_g": 0.5797,
+    "q25": 0.5398,
+    "q75": 0.6196
+   },
+   {
+    "group": "Outside (all patients)",
+    "hours": 746030,
+    "patients": 19658,
+    "mean_g": 0.5557,
+    "q25": 0.5337,
+    "q75": 0.5704
+   },
+   {
+    "group": "Outside (septic patients only)",
+    "hours": 51481,
+    "patients": 800,
+    "mean_g": 0.5839,
+    "q25": 0.5461,
+    "q75": 0.6239
+   },
+   {
+    "group": "ICU hours 0-6",
+    "hours": 117451,
+    "patients": 19941,
+    "mean_g": 0.5251,
+    "q25": 0.5177,
+    "q75": 0.5299
+   },
+   {
+    "group": "ICU hours 6-24",
+    "hours": 327716,
+    "patients": 19998,
+    "mean_g": 0.5449,
+    "q25": 0.5333,
+    "q75": 0.5532
+   },
+   {
+    "group": "ICU hours 24-48",
+    "hours": 249401,
+    "patients": 14437,
+    "mean_g": 0.5705,
+    "q25": 0.5534,
+    "q75": 0.5849
+   },
+   {
+    "group": "ICU hours 48+",
+    "hours": 67427,
+    "patients": 4188,
+    "mean_g": 0.6117,
+    "q25": 0.5861,
+    "q75": 0.6396
+   }
+  ]
+ },
+ "shap": {
+  "main": [
+   {
+    "feature": "HR",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.009834,
+    "mean_shap_septic": 0.003838,
+    "mean_shap_nonseptic": -0.002091
+   },
+   {
+    "feature": "FiO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.007902,
+    "mean_shap_septic": 0.005261,
+    "mean_shap_nonseptic": -0.002873
+   },
+   {
+    "feature": "WBC",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.007682,
+    "mean_shap_septic": 0.002178,
+    "mean_shap_nonseptic": -0.000129
+   },
+   {
+    "feature": "BUN",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.007499,
+    "mean_shap_septic": 0.002367,
+    "mean_shap_nonseptic": -0.000748
+   },
+   {
+    "feature": "HR_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.007373,
+    "mean_shap_septic": -0.001702,
+    "mean_shap_nonseptic": 0.000949
+   },
+   {
+    "feature": "Temp_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.007276,
+    "mean_shap_septic": 0.002866,
+    "mean_shap_nonseptic": -0.001436
+   },
+   {
+    "feature": "Temp_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.00699,
+    "mean_shap_septic": 0.002807,
+    "mean_shap_nonseptic": -0.000699
+   },
+   {
+    "feature": "Potassium",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.006538,
+    "mean_shap_septic": -0.000376,
+    "mean_shap_nonseptic": -0.001122
+   },
+   {
+    "feature": "pH_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.006436,
+    "mean_shap_septic": 0.004628,
+    "mean_shap_nonseptic": -0.001514
+   },
+   {
+    "feature": "WBC_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.00642,
+    "mean_shap_septic": 0.001634,
+    "mean_shap_nonseptic": 0.00015
+   },
+   {
+    "feature": "Resp_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.00635,
+    "mean_shap_septic": -4.4e-05,
+    "mean_shap_nonseptic": -0.001416
+   },
+   {
+    "feature": "WBC_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.006264,
+    "mean_shap_septic": -0.000679,
+    "mean_shap_nonseptic": 0.000388
+   },
+   {
+    "feature": "MAP_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.005256,
+    "mean_shap_septic": 0.001295,
+    "mean_shap_nonseptic": -0.000484
+   },
+   {
+    "feature": "Unit2",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.005235,
+    "mean_shap_septic": 0.000406,
+    "mean_shap_nonseptic": 3.8e-05
+   },
+   {
+    "feature": "HR_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.004338,
+    "mean_shap_septic": 0.001465,
+    "mean_shap_nonseptic": -0.00072
+   },
+   {
+    "feature": "Temp",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.004272,
+    "mean_shap_septic": 0.002592,
+    "mean_shap_nonseptic": -0.000605
+   },
+   {
+    "feature": "MAP_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.004005,
+    "mean_shap_septic": 0.001067,
+    "mean_shap_nonseptic": 0.000121
+   },
+   {
+    "feature": "Age",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.00365,
+    "mean_shap_septic": -0.000397,
+    "mean_shap_nonseptic": -6e-06
+   },
+   {
+    "feature": "SBP_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.00356,
+    "mean_shap_septic": 0.000736,
+    "mean_shap_nonseptic": 0.000431
+   },
+   {
+    "feature": "Glucose_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.003499,
+    "mean_shap_septic": -0.001485,
+    "mean_shap_nonseptic": 0.000937
+   },
+   {
+    "feature": "O2Sat_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.00349,
+    "mean_shap_septic": 0.000576,
+    "mean_shap_nonseptic": -0.000436
+   },
+   {
+    "feature": "Gender",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.003481,
+    "mean_shap_septic": -0.000313,
+    "mean_shap_nonseptic": 0.000639
+   },
+   {
+    "feature": "Temp_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.003432,
+    "mean_shap_septic": 0.001368,
+    "mean_shap_nonseptic": -0.0006
+   },
+   {
+    "feature": "Creatinine_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.003392,
+    "mean_shap_septic": 0.000509,
+    "mean_shap_nonseptic": -0.000507
+   },
+   {
+    "feature": "Calcium",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003384,
+    "mean_shap_septic": -0.001185,
+    "mean_shap_nonseptic": 0.00066
+   },
+   {
+    "feature": "FiO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003232,
+    "mean_shap_septic": 0.001388,
+    "mean_shap_nonseptic": 0.000963
+   },
+   {
+    "feature": "Lactate_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.003177,
+    "mean_shap_septic": 0.003013,
+    "mean_shap_nonseptic": -0.000669
+   },
+   {
+    "feature": "Resp_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.003155,
+    "mean_shap_septic": 0.00085,
+    "mean_shap_nonseptic": -1.8e-05
+   },
+   {
+    "feature": "lab_count",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.003149,
+    "mean_shap_septic": 0.000234,
+    "mean_shap_nonseptic": -0.000754
+   },
+   {
+    "feature": "Platelets",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003131,
+    "mean_shap_septic": -0.000193,
+    "mean_shap_nonseptic": 0.000207
+   },
+   {
+    "feature": "DBP_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.003099,
+    "mean_shap_septic": 0.000286,
+    "mean_shap_nonseptic": -0.000499
+   },
+   {
+    "feature": "BaseExcess",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003011,
+    "mean_shap_septic": -0.001627,
+    "mean_shap_nonseptic": 0.000768
+   },
+   {
+    "feature": "PaCO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002925,
+    "mean_shap_septic": 0.00024,
+    "mean_shap_nonseptic": -0.000119
+   },
+   {
+    "feature": "PTT",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002779,
+    "mean_shap_septic": 0.000408,
+    "mean_shap_nonseptic": -0.001035
+   },
+   {
+    "feature": "EtCO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.002762,
+    "mean_shap_septic": 0.00187,
+    "mean_shap_nonseptic": -0.001042
+   },
+   {
+    "feature": "MAP",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002753,
+    "mean_shap_septic": 0.001028,
+    "mean_shap_nonseptic": -0.000239
+   },
+   {
+    "feature": "HCO3_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.00267,
+    "mean_shap_septic": -0.000771,
+    "mean_shap_nonseptic": 0.000458
+   },
+   {
+    "feature": "Resp_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002656,
+    "mean_shap_septic": -1e-06,
+    "mean_shap_nonseptic": -0.000301
+   },
+   {
+    "feature": "Temp_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.002654,
+    "mean_shap_septic": -0.00016,
+    "mean_shap_nonseptic": 0.000813
+   },
+   {
+    "feature": "HR_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002647,
+    "mean_shap_septic": 0.000146,
+    "mean_shap_nonseptic": -1.4e-05
+   },
+   {
+    "feature": "MAP_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.002636,
+    "mean_shap_septic": 0.000931,
+    "mean_shap_nonseptic": -0.000296
+   },
+   {
+    "feature": "Hct",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002616,
+    "mean_shap_septic": -3.7e-05,
+    "mean_shap_nonseptic": 4e-05
+   },
+   {
+    "feature": "HCO3",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002604,
+    "mean_shap_septic": 0.000978,
+    "mean_shap_nonseptic": -0.000834
+   },
+   {
+    "feature": "Hgb",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002509,
+    "mean_shap_septic": -6.7e-05,
+    "mean_shap_nonseptic": -0.00037
+   },
+   {
+    "feature": "SBP_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.00244,
+    "mean_shap_septic": -0.000139,
+    "mean_shap_nonseptic": 7.5e-05
+   },
+   {
+    "feature": "PaCO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.00242,
+    "mean_shap_septic": 0.001817,
+    "mean_shap_nonseptic": -0.000748
+   },
+   {
+    "feature": "Resp",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.00228,
+    "mean_shap_septic": 0.000238,
+    "mean_shap_nonseptic": 0.000216
+   },
+   {
+    "feature": "Creatinine",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002269,
+    "mean_shap_septic": 0.000259,
+    "mean_shap_nonseptic": -0.000452
+   },
+   {
+    "feature": "HospAdmTime",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.002216,
+    "mean_shap_septic": 0.00146,
+    "mean_shap_nonseptic": -0.000166
+   },
+   {
+    "feature": "Unit1",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.002204,
+    "mean_shap_septic": 0.00019,
+    "mean_shap_nonseptic": -9.3e-05
+   },
+   {
+    "feature": "O2Sat",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002157,
+    "mean_shap_septic": 0.000207,
+    "mean_shap_nonseptic": 0.00043
+   },
+   {
+    "feature": "pH",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002074,
+    "mean_shap_septic": -0.000123,
+    "mean_shap_nonseptic": 0.000477
+   },
+   {
+    "feature": "MAP_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002052,
+    "mean_shap_septic": 0.000284,
+    "mean_shap_nonseptic": 0.000749
+   },
+   {
+    "feature": "SBP",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002049,
+    "mean_shap_septic": 0.000458,
+    "mean_shap_nonseptic": 0.000209
+   },
+   {
+    "feature": "Temp_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002037,
+    "mean_shap_septic": 0.000656,
+    "mean_shap_nonseptic": -0.000118
+   },
+   {
+    "feature": "AST_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.002029,
+    "mean_shap_septic": 0.001126,
+    "mean_shap_nonseptic": -0.000501
+   },
+   {
+    "feature": "Glucose",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001988,
+    "mean_shap_septic": -0.000137,
+    "mean_shap_nonseptic": -0.000251
+   },
+   {
+    "feature": "Temp_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.00198,
+    "mean_shap_septic": 0.000974,
+    "mean_shap_nonseptic": 0.000127
+   },
+   {
+    "feature": "Phosphate",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001962,
+    "mean_shap_septic": -0.000292,
+    "mean_shap_nonseptic": 0.000275
+   },
+   {
+    "feature": "O2Sat_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.00195,
+    "mean_shap_septic": 0.000172,
+    "mean_shap_nonseptic": 0.000461
+   },
+   {
+    "feature": "Resp_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001949,
+    "mean_shap_septic": 0.000325,
+    "mean_shap_nonseptic": 0.000294
+   },
+   {
+    "feature": "HR_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001895,
+    "mean_shap_septic": 0.000626,
+    "mean_shap_nonseptic": 0.000223
+   },
+   {
+    "feature": "SBP_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001867,
+    "mean_shap_septic": -8e-06,
+    "mean_shap_nonseptic": -0.000412
+   },
+   {
+    "feature": "SaO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001838,
+    "mean_shap_septic": 7.5e-05,
+    "mean_shap_nonseptic": 0.000249
+   },
+   {
+    "feature": "Chloride",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001792,
+    "mean_shap_septic": -0.00054,
+    "mean_shap_nonseptic": 0.000455
+   },
+   {
+    "feature": "DBP_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001786,
+    "mean_shap_septic": -0.000224,
+    "mean_shap_nonseptic": 0.00034
+   },
+   {
+    "feature": "Creatinine_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.001777,
+    "mean_shap_septic": 0.000714,
+    "mean_shap_nonseptic": -0.000395
+   },
+   {
+    "feature": "Lactate_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.001694,
+    "mean_shap_septic": 0.00043,
+    "mean_shap_nonseptic": 0.000608
+   },
+   {
+    "feature": "Temp_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001635,
+    "mean_shap_septic": 0.000895,
+    "mean_shap_nonseptic": 4.2e-05
+   },
+   {
+    "feature": "WBC_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.001582,
+    "mean_shap_septic": 0.00058,
+    "mean_shap_nonseptic": -0.000522
+   },
+   {
+    "feature": "SaO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001547,
+    "mean_shap_septic": 0.000799,
+    "mean_shap_nonseptic": -0.000329
+   },
+   {
+    "feature": "HR_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001545,
+    "mean_shap_septic": 0.000254,
+    "mean_shap_nonseptic": -0.0003
+   },
+   {
+    "feature": "Magnesium",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001483,
+    "mean_shap_septic": -0.000321,
+    "mean_shap_nonseptic": 2.6e-05
+   },
+   {
+    "feature": "Temp_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001399,
+    "mean_shap_septic": -0.000187,
+    "mean_shap_nonseptic": 0.000536
+   },
+   {
+    "feature": "Alkalinephos",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001357,
+    "mean_shap_septic": 0.000216,
+    "mean_shap_nonseptic": 0.000176
+   },
+   {
+    "feature": "MAP_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001343,
+    "mean_shap_septic": 0.000137,
+    "mean_shap_nonseptic": -0.000202
+   },
+   {
+    "feature": "SBP_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001328,
+    "mean_shap_septic": 0.000277,
+    "mean_shap_nonseptic": 1.7e-05
+   },
+   {
+    "feature": "Potassium_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001317,
+    "mean_shap_septic": 0.000813,
+    "mean_shap_nonseptic": -0.00035
+   },
+   {
+    "feature": "Resp_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001186,
+    "mean_shap_septic": 0.000243,
+    "mean_shap_nonseptic": 0.000163
+   },
+   {
+    "feature": "Resp_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001166,
+    "mean_shap_septic": 6e-05,
+    "mean_shap_nonseptic": -3e-06
+   },
+   {
+    "feature": "Lactate_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.00112,
+    "mean_shap_septic": -0.000205,
+    "mean_shap_nonseptic": 0.000203
+   },
+   {
+    "feature": "HR_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.001072,
+    "mean_shap_septic": 9.9e-05,
+    "mean_shap_nonseptic": 0.000107
+   },
+   {
+    "feature": "DBP",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001067,
+    "mean_shap_septic": -1.8e-05,
+    "mean_shap_nonseptic": 4.8e-05
+   },
+   {
+    "feature": "ICULOS",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.001062,
+    "mean_shap_septic": 0.000142,
+    "mean_shap_nonseptic": 0.000131
+   },
+   {
+    "feature": "Bilirubin_total_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001003,
+    "mean_shap_septic": 0.000518,
+    "mean_shap_nonseptic": -0.000174
+   },
+   {
+    "feature": "O2Sat_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000991,
+    "mean_shap_septic": -0.000419,
+    "mean_shap_nonseptic": 0.000123
+   },
+   {
+    "feature": "Bilirubin_total",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000985,
+    "mean_shap_septic": 0.000431,
+    "mean_shap_nonseptic": 0.000149
+   },
+   {
+    "feature": "O2Sat_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000957,
+    "mean_shap_septic": 0.000125,
+    "mean_shap_nonseptic": 2.5e-05
+   },
+   {
+    "feature": "Resp_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000933,
+    "mean_shap_septic": -0.000111,
+    "mean_shap_nonseptic": -0.000184
+   },
+   {
+    "feature": "Lactate",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000921,
+    "mean_shap_septic": 0.000551,
+    "mean_shap_nonseptic": -0.000156
+   },
+   {
+    "feature": "Fibrinogen",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.0009,
+    "mean_shap_septic": -0.000183,
+    "mean_shap_nonseptic": 0.000141
+   },
+   {
+    "feature": "Calcium_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000873,
+    "mean_shap_septic": 0.000534,
+    "mean_shap_nonseptic": -0.000193
+   },
+   {
+    "feature": "SBP_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.00086,
+    "mean_shap_septic": -1.9e-05,
+    "mean_shap_nonseptic": -6e-05
+   },
+   {
+    "feature": "AST",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000845,
+    "mean_shap_septic": -0.000513,
+    "mean_shap_nonseptic": 0.000149
+   },
+   {
+    "feature": "EtCO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000802,
+    "mean_shap_septic": 0.000144,
+    "mean_shap_nonseptic": 0.000267
+   },
+   {
+    "feature": "MAP_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000772,
+    "mean_shap_septic": 8.5e-05,
+    "mean_shap_nonseptic": -0.000352
+   },
+   {
+    "feature": "DBP_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000766,
+    "mean_shap_septic": -0.000293,
+    "mean_shap_nonseptic": 0.000213
+   },
+   {
+    "feature": "FiO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000755,
+    "mean_shap_septic": 0.000306,
+    "mean_shap_nonseptic": -0.000191
+   },
+   {
+    "feature": "Lactate_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000744,
+    "mean_shap_septic": 0.000674,
+    "mean_shap_nonseptic": -0.000165
+   },
+   {
+    "feature": "Chloride_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000727,
+    "mean_shap_septic": -0.000377,
+    "mean_shap_nonseptic": 0.000199
+   },
+   {
+    "feature": "Alkalinephos_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000726,
+    "mean_shap_septic": 0.000433,
+    "mean_shap_nonseptic": -0.000264
+   },
+   {
+    "feature": "DBP_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000707,
+    "mean_shap_septic": -0.000142,
+    "mean_shap_nonseptic": -3e-05
+   },
+   {
+    "feature": "EtCO2_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000675,
+    "mean_shap_septic": 0.000101,
+    "mean_shap_nonseptic": 0.000209
+   },
+   {
+    "feature": "EtCO2_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000672,
+    "mean_shap_septic": 0.000549,
+    "mean_shap_nonseptic": -0.000234
+   },
+   {
+    "feature": "DBP_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.00064,
+    "mean_shap_septic": -0.000174,
+    "mean_shap_nonseptic": 0.000243
+   },
+   {
+    "feature": "O2Sat_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000615,
+    "mean_shap_septic": -1.1e-05,
+    "mean_shap_nonseptic": 0.000364
+   },
+   {
+    "feature": "TroponinI_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000596,
+    "mean_shap_septic": 0.000379,
+    "mean_shap_nonseptic": -9.9e-05
+   },
+   {
+    "feature": "HR_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000584,
+    "mean_shap_septic": 7.8e-05,
+    "mean_shap_nonseptic": 0.000245
+   },
+   {
+    "feature": "MAP_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000582,
+    "mean_shap_septic": -0.000101,
+    "mean_shap_nonseptic": -6e-05
+   },
+   {
+    "feature": "PaCO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.00058,
+    "mean_shap_septic": 0.000401,
+    "mean_shap_nonseptic": -0.000166
+   },
+   {
+    "feature": "HCO3_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000567,
+    "mean_shap_septic": 5.8e-05,
+    "mean_shap_nonseptic": -3.1e-05
+   },
+   {
+    "feature": "PTT_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.00055,
+    "mean_shap_septic": 5.4e-05,
+    "mean_shap_nonseptic": -0.000168
+   },
+   {
+    "feature": "Potassium_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000504,
+    "mean_shap_septic": -9e-05,
+    "mean_shap_nonseptic": 1.7e-05
+   },
+   {
+    "feature": "Hct_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000453,
+    "mean_shap_septic": -0.000166,
+    "mean_shap_nonseptic": 4.5e-05
+   },
+   {
+    "feature": "Fibrinogen_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000447,
+    "mean_shap_septic": -0.000457,
+    "mean_shap_nonseptic": 8.4e-05
+   },
+   {
+    "feature": "Platelets_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000435,
+    "mean_shap_septic": 0.000164,
+    "mean_shap_nonseptic": -0.000161
+   },
+   {
+    "feature": "Creatinine_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000431,
+    "mean_shap_septic": 0.000177,
+    "mean_shap_nonseptic": -0.000104
+   },
+   {
+    "feature": "BaseExcess_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000428,
+    "mean_shap_septic": -0.000107,
+    "mean_shap_nonseptic": 9e-06
+   },
+   {
+    "feature": "pH_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000379,
+    "mean_shap_septic": 3.5e-05,
+    "mean_shap_nonseptic": -1e-05
+   },
+   {
+    "feature": "MAP_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000372,
+    "mean_shap_septic": 1.1e-05,
+    "mean_shap_nonseptic": 0.000171
+   },
+   {
+    "feature": "Hgb_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000312,
+    "mean_shap_septic": -1.1e-05,
+    "mean_shap_nonseptic": -8.2e-05
+   },
+   {
+    "feature": "Glucose_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000297,
+    "mean_shap_septic": -2.2e-05,
+    "mean_shap_nonseptic": 1.3e-05
+   },
+   {
+    "feature": "Chloride_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000293,
+    "mean_shap_septic": -0.0,
+    "mean_shap_nonseptic": -5.8e-05
+   },
+   {
+    "feature": "Resp_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.00029,
+    "mean_shap_septic": -1e-05,
+    "mean_shap_nonseptic": -5e-05
+   },
+   {
+    "feature": "Hct_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000281,
+    "mean_shap_septic": 6.6e-05,
+    "mean_shap_nonseptic": -2.5e-05
+   },
+   {
+    "feature": "Alkalinephos_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.00028,
+    "mean_shap_septic": 0.000236,
+    "mean_shap_nonseptic": -8e-05
+   },
+   {
+    "feature": "Platelets_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000278,
+    "mean_shap_septic": -1.7e-05,
+    "mean_shap_nonseptic": 5.7e-05
+   },
+   {
+    "feature": "Hgb_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000267,
+    "mean_shap_septic": -5.2e-05,
+    "mean_shap_nonseptic": -4.4e-05
+   },
+   {
+    "feature": "DBP_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000263,
+    "mean_shap_septic": -2.9e-05,
+    "mean_shap_nonseptic": 2.9e-05
+   },
+   {
+    "feature": "SBP_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000255,
+    "mean_shap_septic": 4.2e-05,
+    "mean_shap_nonseptic": 1.5e-05
+   },
+   {
+    "feature": "Bilirubin_total_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000233,
+    "mean_shap_septic": 6.6e-05,
+    "mean_shap_nonseptic": -3.5e-05
+   },
+   {
+    "feature": "BaseExcess_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000232,
+    "mean_shap_septic": 7.7e-05,
+    "mean_shap_nonseptic": -6.6e-05
+   },
+   {
+    "feature": "TroponinI",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000224,
+    "mean_shap_septic": 1e-05,
+    "mean_shap_nonseptic": 7.8e-05
+   },
+   {
+    "feature": "Phosphate_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000224,
+    "mean_shap_septic": -0.0001,
+    "mean_shap_nonseptic": -2.7e-05
+   },
+   {
+    "feature": "BUN_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000201,
+    "mean_shap_septic": 5.1e-05,
+    "mean_shap_nonseptic": -3.4e-05
+   },
+   {
+    "feature": "SaO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000198,
+    "mean_shap_septic": -3e-05,
+    "mean_shap_nonseptic": -2.9e-05
+   },
+   {
+    "feature": "Platelets_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000193,
+    "mean_shap_septic": 8.8e-05,
+    "mean_shap_nonseptic": -7.2e-05
+   },
+   {
+    "feature": "HR_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000176,
+    "mean_shap_septic": -1e-06,
+    "mean_shap_nonseptic": -8.4e-05
+   },
+   {
+    "feature": "O2Sat_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000169,
+    "mean_shap_septic": 4.1e-05,
+    "mean_shap_nonseptic": -6.6e-05
+   },
+   {
+    "feature": "AST_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000169,
+    "mean_shap_septic": 7.1e-05,
+    "mean_shap_nonseptic": 2e-05
+   },
+   {
+    "feature": "Glucose_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000166,
+    "mean_shap_septic": 6.5e-05,
+    "mean_shap_nonseptic": -3.9e-05
+   },
+   {
+    "feature": "Magnesium_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000163,
+    "mean_shap_septic": 7e-06,
+    "mean_shap_nonseptic": 1e-06
+   },
+   {
+    "feature": "Potassium_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000162,
+    "mean_shap_septic": 9.4e-05,
+    "mean_shap_nonseptic": -5e-05
+   },
+   {
+    "feature": "Hct_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.00016,
+    "mean_shap_septic": 5.2e-05,
+    "mean_shap_nonseptic": -6.7e-05
+   },
+   {
+    "feature": "Calcium_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000156,
+    "mean_shap_septic": 8.7e-05,
+    "mean_shap_nonseptic": -1.7e-05
+   },
+   {
+    "feature": "AST_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000153,
+    "mean_shap_septic": 0.000127,
+    "mean_shap_nonseptic": -4.5e-05
+   },
+   {
+    "feature": "Bilirubin_direct_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000152,
+    "mean_shap_septic": 9.6e-05,
+    "mean_shap_nonseptic": -1.7e-05
+   },
+   {
+    "feature": "Magnesium_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000149,
+    "mean_shap_septic": -0.000108,
+    "mean_shap_nonseptic": 2.8e-05
+   },
+   {
+    "feature": "SaO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000149,
+    "mean_shap_septic": 4.7e-05,
+    "mean_shap_nonseptic": -4e-05
+   },
+   {
+    "feature": "Bilirubin_direct",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000144,
+    "mean_shap_septic": 4.6e-05,
+    "mean_shap_nonseptic": -6.7e-05
+   },
+   {
+    "feature": "FiO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000139,
+    "mean_shap_septic": 9.5e-05,
+    "mean_shap_nonseptic": -1.3e-05
+   },
+   {
+    "feature": "PaCO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000138,
+    "mean_shap_septic": 1.9e-05,
+    "mean_shap_nonseptic": 1e-05
+   },
+   {
+    "feature": "EtCO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000133,
+    "mean_shap_septic": 3.5e-05,
+    "mean_shap_nonseptic": 7e-06
+   },
+   {
+    "feature": "Lactate_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.00013,
+    "mean_shap_septic": -7.7e-05,
+    "mean_shap_nonseptic": 2.7e-05
+   },
+   {
+    "feature": "Chloride_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000128,
+    "mean_shap_septic": -6.4e-05,
+    "mean_shap_nonseptic": 4.7e-05
+   },
+   {
+    "feature": "Phosphate_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000126,
+    "mean_shap_septic": -4.8e-05,
+    "mean_shap_nonseptic": 5.5e-05
+   },
+   {
+    "feature": "Creatinine_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000121,
+    "mean_shap_septic": 1.8e-05,
+    "mean_shap_nonseptic": -3.3e-05
+   },
+   {
+    "feature": "EtCO2_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000108,
+    "mean_shap_septic": -1.3e-05,
+    "mean_shap_nonseptic": 2e-05
+   },
+   {
+    "feature": "BUN_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 9.9e-05,
+    "mean_shap_septic": -4e-05,
+    "mean_shap_nonseptic": 7e-06
+   },
+   {
+    "feature": "PTT_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 9.6e-05,
+    "mean_shap_septic": 1.4e-05,
+    "mean_shap_nonseptic": 1.8e-05
+   },
+   {
+    "feature": "EtCO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 9.4e-05,
+    "mean_shap_septic": 7.3e-05,
+    "mean_shap_nonseptic": -3.3e-05
+   },
+   {
+    "feature": "HCO3_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 8.7e-05,
+    "mean_shap_septic": 5.2e-05,
+    "mean_shap_nonseptic": -3.4e-05
+   },
+   {
+    "feature": "PTT_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 8.7e-05,
+    "mean_shap_septic": 2.5e-05,
+    "mean_shap_nonseptic": -2.3e-05
+   },
+   {
+    "feature": "Alkalinephos_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 8.4e-05,
+    "mean_shap_septic": -4.7e-05,
+    "mean_shap_nonseptic": 1.3e-05
+   },
+   {
+    "feature": "pH_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 8e-05,
+    "mean_shap_septic": 6.4e-05,
+    "mean_shap_nonseptic": -2e-05
+   },
+   {
+    "feature": "TroponinI_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 7.5e-05,
+    "mean_shap_septic": 5.2e-05,
+    "mean_shap_nonseptic": -1.7e-05
+   },
+   {
+    "feature": "Fibrinogen_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 7e-05,
+    "mean_shap_septic": -4.7e-05,
+    "mean_shap_nonseptic": 1.2e-05
+   },
+   {
+    "feature": "Calcium_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 6.2e-05,
+    "mean_shap_septic": 2.8e-05,
+    "mean_shap_nonseptic": -2e-05
+   },
+   {
+    "feature": "Creatinine_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5.8e-05,
+    "mean_shap_septic": 1e-05,
+    "mean_shap_nonseptic": -7e-06
+   },
+   {
+    "feature": "Hgb_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5.5e-05,
+    "mean_shap_septic": 1.8e-05,
+    "mean_shap_nonseptic": -6e-06
+   },
+   {
+    "feature": "Bilirubin_total_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5.2e-05,
+    "mean_shap_septic": 3.7e-05,
+    "mean_shap_nonseptic": -2e-05
+   },
+   {
+    "feature": "BUN_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 4.7e-05,
+    "mean_shap_septic": -2.9e-05,
+    "mean_shap_nonseptic": 1.3e-05
+   },
+   {
+    "feature": "Bilirubin_direct_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 4.6e-05,
+    "mean_shap_septic": 3.8e-05,
+    "mean_shap_nonseptic": -5e-06
+   },
+   {
+    "feature": "WBC_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 4.3e-05,
+    "mean_shap_septic": -1e-06,
+    "mean_shap_nonseptic": 1.1e-05
+   },
+   {
+    "feature": "Phosphate_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 4.1e-05,
+    "mean_shap_septic": -2.1e-05,
+    "mean_shap_nonseptic": 1.6e-05
+   },
+   {
+    "feature": "WBC_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 4.1e-05,
+    "mean_shap_septic": -7e-06,
+    "mean_shap_nonseptic": 3e-06
+   },
+   {
+    "feature": "Fibrinogen_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 4e-05,
+    "mean_shap_septic": 4e-06,
+    "mean_shap_nonseptic": -2e-06
+   },
+   {
+    "feature": "BaseExcess_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 2.7e-05,
+    "mean_shap_septic": -9e-06,
+    "mean_shap_nonseptic": 5e-06
+   },
+   {
+    "feature": "Magnesium_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 2.4e-05,
+    "mean_shap_septic": -1.6e-05,
+    "mean_shap_nonseptic": 4e-06
+   },
+   {
+    "feature": "TroponinI_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 1.9e-05,
+    "mean_shap_septic": 1.1e-05,
+    "mean_shap_nonseptic": -5e-06
+   },
+   {
+    "feature": "Bilirubin_direct_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 1.5e-05,
+    "mean_shap_septic": 2.5e-05,
+    "mean_shap_nonseptic": 0.0
+   }
+  ],
+  "cross_hospital": [
+   {
+    "feature": "Unit2",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.012701,
+    "mean_shap_septic": -0.000884,
+    "mean_shap_nonseptic": -0.00501
+   },
+   {
+    "feature": "Resp_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.008,
+    "mean_shap_septic": 0.001117,
+    "mean_shap_nonseptic": 0.00197
+   },
+   {
+    "feature": "HR",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.00707,
+    "mean_shap_septic": 0.002411,
+    "mean_shap_nonseptic": -0.001782
+   },
+   {
+    "feature": "Calcium",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.006355,
+    "mean_shap_septic": -0.003451,
+    "mean_shap_nonseptic": -0.001262
+   },
+   {
+    "feature": "Resp_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.006187,
+    "mean_shap_septic": -0.000708,
+    "mean_shap_nonseptic": -0.000701
+   },
+   {
+    "feature": "FiO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.006171,
+    "mean_shap_septic": -0.002245,
+    "mean_shap_nonseptic": -0.006375
+   },
+   {
+    "feature": "Creatinine_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.006161,
+    "mean_shap_septic": 0.003925,
+    "mean_shap_nonseptic": -0.000125
+   },
+   {
+    "feature": "Temp_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.005848,
+    "mean_shap_septic": 0.000723,
+    "mean_shap_nonseptic": -0.001601
+   },
+   {
+    "feature": "BUN",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.005303,
+    "mean_shap_septic": 0.002055,
+    "mean_shap_nonseptic": 0.000231
+   },
+   {
+    "feature": "WBC_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.005071,
+    "mean_shap_septic": 0.000161,
+    "mean_shap_nonseptic": -0.002998
+   },
+   {
+    "feature": "MAP_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.004717,
+    "mean_shap_septic": -0.000744,
+    "mean_shap_nonseptic": -0.003231
+   },
+   {
+    "feature": "Resp_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.004697,
+    "mean_shap_septic": -0.000202,
+    "mean_shap_nonseptic": -0.001572
+   },
+   {
+    "feature": "Potassium",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.004572,
+    "mean_shap_septic": -0.000844,
+    "mean_shap_nonseptic": 0.000296
+   },
+   {
+    "feature": "HospAdmTime",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.00456,
+    "mean_shap_septic": 0.001829,
+    "mean_shap_nonseptic": 0.001135
+   },
+   {
+    "feature": "Calcium_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.004234,
+    "mean_shap_septic": -0.006358,
+    "mean_shap_nonseptic": -0.000722
+   },
+   {
+    "feature": "lab_count",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.004148,
+    "mean_shap_septic": -0.000954,
+    "mean_shap_nonseptic": -0.004858
+   },
+   {
+    "feature": "Hgb",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003995,
+    "mean_shap_septic": 0.001135,
+    "mean_shap_nonseptic": -0.00038
+   },
+   {
+    "feature": "HR_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.003989,
+    "mean_shap_septic": 0.00122,
+    "mean_shap_nonseptic": -0.001128
+   },
+   {
+    "feature": "HR_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.003984,
+    "mean_shap_septic": -0.00028,
+    "mean_shap_nonseptic": 0.00102
+   },
+   {
+    "feature": "Temp_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.003923,
+    "mean_shap_septic": 0.000269,
+    "mean_shap_nonseptic": -0.001822
+   },
+   {
+    "feature": "O2Sat_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.0039,
+    "mean_shap_septic": 0.001126,
+    "mean_shap_nonseptic": 1.1e-05
+   },
+   {
+    "feature": "Age",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.003507,
+    "mean_shap_septic": -0.000196,
+    "mean_shap_nonseptic": 0.000293
+   },
+   {
+    "feature": "Temp",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003484,
+    "mean_shap_septic": 0.001559,
+    "mean_shap_nonseptic": -0.000231
+   },
+   {
+    "feature": "PTT",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003275,
+    "mean_shap_septic": -0.000771,
+    "mean_shap_nonseptic": -0.001676
+   },
+   {
+    "feature": "HR_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.003208,
+    "mean_shap_septic": -0.000554,
+    "mean_shap_nonseptic": 0.001136
+   },
+   {
+    "feature": "SBP",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003203,
+    "mean_shap_septic": 9.9e-05,
+    "mean_shap_nonseptic": -0.001128
+   },
+   {
+    "feature": "MAP_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.003203,
+    "mean_shap_septic": -0.001169,
+    "mean_shap_nonseptic": -0.002784
+   },
+   {
+    "feature": "Resp",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.003194,
+    "mean_shap_septic": -0.00048,
+    "mean_shap_nonseptic": -0.000232
+   },
+   {
+    "feature": "Gender",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.003013,
+    "mean_shap_septic": 0.000286,
+    "mean_shap_nonseptic": 0.000431
+   },
+   {
+    "feature": "BaseExcess_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.002984,
+    "mean_shap_septic": -0.002785,
+    "mean_shap_nonseptic": -0.002837
+   },
+   {
+    "feature": "Unit1",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.002913,
+    "mean_shap_septic": -0.000149,
+    "mean_shap_nonseptic": -0.000931
+   },
+   {
+    "feature": "Lactate_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.002733,
+    "mean_shap_septic": 0.001112,
+    "mean_shap_nonseptic": -0.001439
+   },
+   {
+    "feature": "MAP_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.002726,
+    "mean_shap_septic": 0.000347,
+    "mean_shap_nonseptic": 0.000258
+   },
+   {
+    "feature": "WBC",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002647,
+    "mean_shap_septic": -0.000567,
+    "mean_shap_nonseptic": -0.000277
+   },
+   {
+    "feature": "Temp_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.002599,
+    "mean_shap_septic": 0.000927,
+    "mean_shap_nonseptic": -0.000207
+   },
+   {
+    "feature": "Phosphate",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002559,
+    "mean_shap_septic": -0.000236,
+    "mean_shap_nonseptic": 0.000474
+   },
+   {
+    "feature": "pH_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.002474,
+    "mean_shap_septic": -0.000307,
+    "mean_shap_nonseptic": -0.002348
+   },
+   {
+    "feature": "MAP",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002444,
+    "mean_shap_septic": -0.000248,
+    "mean_shap_nonseptic": -0.00037
+   },
+   {
+    "feature": "SBP_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.002331,
+    "mean_shap_septic": -0.001155,
+    "mean_shap_nonseptic": -0.000595
+   },
+   {
+    "feature": "HR_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.002282,
+    "mean_shap_septic": 0.000302,
+    "mean_shap_nonseptic": 3e-06
+   },
+   {
+    "feature": "FiO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002197,
+    "mean_shap_septic": -0.000298,
+    "mean_shap_nonseptic": 9.8e-05
+   },
+   {
+    "feature": "SBP_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.002175,
+    "mean_shap_septic": -1e-06,
+    "mean_shap_nonseptic": -0.000376
+   },
+   {
+    "feature": "O2Sat_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.002155,
+    "mean_shap_septic": 8.9e-05,
+    "mean_shap_nonseptic": 0.000195
+   },
+   {
+    "feature": "HCO3",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002103,
+    "mean_shap_septic": 0.000828,
+    "mean_shap_nonseptic": 0.002363
+   },
+   {
+    "feature": "Temp_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002097,
+    "mean_shap_septic": 0.000428,
+    "mean_shap_nonseptic": -0.00029
+   },
+   {
+    "feature": "MAP_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002074,
+    "mean_shap_septic": -0.000559,
+    "mean_shap_nonseptic": -0.000113
+   },
+   {
+    "feature": "pH",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.002074,
+    "mean_shap_septic": 0.000181,
+    "mean_shap_nonseptic": 0.000642
+   },
+   {
+    "feature": "Creatinine",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.00206,
+    "mean_shap_septic": 0.000566,
+    "mean_shap_nonseptic": 0.000303
+   },
+   {
+    "feature": "WBC_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.002058,
+    "mean_shap_septic": 0.000176,
+    "mean_shap_nonseptic": 0.000162
+   },
+   {
+    "feature": "Temp_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.002014,
+    "mean_shap_septic": 0.000722,
+    "mean_shap_nonseptic": -7.1e-05
+   },
+   {
+    "feature": "Lactate_max",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.001969,
+    "mean_shap_septic": -7.4e-05,
+    "mean_shap_nonseptic": 0.000994
+   },
+   {
+    "feature": "Platelets",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001901,
+    "mean_shap_septic": 0.000313,
+    "mean_shap_nonseptic": 0.000618
+   },
+   {
+    "feature": "DBP_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001806,
+    "mean_shap_septic": -0.000466,
+    "mean_shap_nonseptic": -0.000319
+   },
+   {
+    "feature": "Hct",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.00178,
+    "mean_shap_septic": -0.000271,
+    "mean_shap_nonseptic": -0.000898
+   },
+   {
+    "feature": "Glucose",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001723,
+    "mean_shap_septic": 0.000162,
+    "mean_shap_nonseptic": 8.5e-05
+   },
+   {
+    "feature": "Creatinine_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.001716,
+    "mean_shap_septic": 0.001289,
+    "mean_shap_nonseptic": 6e-05
+   },
+   {
+    "feature": "Magnesium",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001711,
+    "mean_shap_septic": -0.000179,
+    "mean_shap_nonseptic": 0.000501
+   },
+   {
+    "feature": "Glucose_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001651,
+    "mean_shap_septic": -0.001339,
+    "mean_shap_nonseptic": -0.000248
+   },
+   {
+    "feature": "DBP",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001649,
+    "mean_shap_septic": 0.000367,
+    "mean_shap_nonseptic": 0.000476
+   },
+   {
+    "feature": "PaCO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001606,
+    "mean_shap_septic": 0.000161,
+    "mean_shap_nonseptic": -0.001369
+   },
+   {
+    "feature": "PaCO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001511,
+    "mean_shap_septic": -0.000658,
+    "mean_shap_nonseptic": -0.0003
+   },
+   {
+    "feature": "O2Sat",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.00141,
+    "mean_shap_septic": -2e-05,
+    "mean_shap_nonseptic": -3e-05
+   },
+   {
+    "feature": "Lactate",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001402,
+    "mean_shap_septic": 0.000357,
+    "mean_shap_nonseptic": -0.000437
+   },
+   {
+    "feature": "Bilirubin_total_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001317,
+    "mean_shap_septic": 0.001082,
+    "mean_shap_nonseptic": -3.8e-05
+   },
+   {
+    "feature": "Hct_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001264,
+    "mean_shap_septic": 0.000322,
+    "mean_shap_nonseptic": 0.000985
+   },
+   {
+    "feature": "Chloride",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.001263,
+    "mean_shap_septic": 0.000702,
+    "mean_shap_nonseptic": 0.000503
+   },
+   {
+    "feature": "MAP_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001255,
+    "mean_shap_septic": -0.000102,
+    "mean_shap_nonseptic": 0.000169
+   },
+   {
+    "feature": "Hgb_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001241,
+    "mean_shap_septic": -0.000123,
+    "mean_shap_nonseptic": 0.000653
+   },
+   {
+    "feature": "HCO3_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001239,
+    "mean_shap_septic": 0.001035,
+    "mean_shap_nonseptic": 0.001392
+   },
+   {
+    "feature": "Temp_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001225,
+    "mean_shap_septic": 0.000572,
+    "mean_shap_nonseptic": -0.000183
+   },
+   {
+    "feature": "AST_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.001225,
+    "mean_shap_septic": 0.000967,
+    "mean_shap_nonseptic": -8.1e-05
+   },
+   {
+    "feature": "HR_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.00113,
+    "mean_shap_septic": 4.9e-05,
+    "mean_shap_nonseptic": 8.5e-05
+   },
+   {
+    "feature": "Temp_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.00105,
+    "mean_shap_septic": -0.000155,
+    "mean_shap_nonseptic": 9.3e-05
+   },
+   {
+    "feature": "SBP_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001015,
+    "mean_shap_septic": -3.9e-05,
+    "mean_shap_nonseptic": 0.00022
+   },
+   {
+    "feature": "DBP_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.001005,
+    "mean_shap_septic": -0.000236,
+    "mean_shap_nonseptic": -0.000156
+   },
+   {
+    "feature": "Resp_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000996,
+    "mean_shap_septic": 0.000266,
+    "mean_shap_nonseptic": 0.000438
+   },
+   {
+    "feature": "PTT_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000968,
+    "mean_shap_septic": -0.000694,
+    "mean_shap_nonseptic": -0.00085
+   },
+   {
+    "feature": "Alkalinephos_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.00095,
+    "mean_shap_septic": 0.000771,
+    "mean_shap_nonseptic": -0.000102
+   },
+   {
+    "feature": "HR_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000934,
+    "mean_shap_septic": -3.4e-05,
+    "mean_shap_nonseptic": 3.3e-05
+   },
+   {
+    "feature": "SaO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000931,
+    "mean_shap_septic": 0.000358,
+    "mean_shap_nonseptic": 0.000326
+   },
+   {
+    "feature": "ICULOS",
+    "subgroup": "static",
+    "group": "clinical values",
+    "importance": 0.000895,
+    "mean_shap_septic": -0.000636,
+    "mean_shap_nonseptic": -0.000773
+   },
+   {
+    "feature": "Bilirubin_total",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000839,
+    "mean_shap_septic": -0.000108,
+    "mean_shap_nonseptic": 0.000406
+   },
+   {
+    "feature": "BaseExcess",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000839,
+    "mean_shap_septic": 0.000619,
+    "mean_shap_nonseptic": 0.000556
+   },
+   {
+    "feature": "DBP_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000793,
+    "mean_shap_septic": 0.00043,
+    "mean_shap_nonseptic": 0.000653
+   },
+   {
+    "feature": "Resp_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000784,
+    "mean_shap_septic": 0.00022,
+    "mean_shap_nonseptic": 3e-05
+   },
+   {
+    "feature": "Lactate_min",
+    "subgroup": "context",
+    "group": "clinical values",
+    "importance": 0.000775,
+    "mean_shap_septic": -0.000145,
+    "mean_shap_nonseptic": 0.000113
+   },
+   {
+    "feature": "TroponinI",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000736,
+    "mean_shap_septic": -0.00016,
+    "mean_shap_nonseptic": -0.000316
+   },
+   {
+    "feature": "DBP_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000736,
+    "mean_shap_septic": -0.000806,
+    "mean_shap_nonseptic": -0.000536
+   },
+   {
+    "feature": "Alkalinephos",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000713,
+    "mean_shap_septic": 0.000157,
+    "mean_shap_nonseptic": 2.9e-05
+   },
+   {
+    "feature": "Magnesium_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000698,
+    "mean_shap_septic": -0.000116,
+    "mean_shap_nonseptic": -0.000488
+   },
+   {
+    "feature": "Lactate_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000682,
+    "mean_shap_septic": -1.9e-05,
+    "mean_shap_nonseptic": -0.000289
+   },
+   {
+    "feature": "SBP_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000656,
+    "mean_shap_septic": -0.00011,
+    "mean_shap_nonseptic": 3.6e-05
+   },
+   {
+    "feature": "O2Sat_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000646,
+    "mean_shap_septic": -0.000208,
+    "mean_shap_nonseptic": -4.5e-05
+   },
+   {
+    "feature": "Fibrinogen",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000635,
+    "mean_shap_septic": -6.7e-05,
+    "mean_shap_nonseptic": 0.000113
+   },
+   {
+    "feature": "DBP_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000603,
+    "mean_shap_septic": -0.000205,
+    "mean_shap_nonseptic": -0.000248
+   },
+   {
+    "feature": "BUN_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000598,
+    "mean_shap_septic": -0.000233,
+    "mean_shap_nonseptic": -3.9e-05
+   },
+   {
+    "feature": "AST",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000596,
+    "mean_shap_septic": 6e-06,
+    "mean_shap_nonseptic": -0.000135
+   },
+   {
+    "feature": "Platelets_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000589,
+    "mean_shap_septic": -0.00011,
+    "mean_shap_nonseptic": 0.000275
+   },
+   {
+    "feature": "O2Sat_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000577,
+    "mean_shap_septic": -9e-05,
+    "mean_shap_nonseptic": 0.0001
+   },
+   {
+    "feature": "Potassium_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000552,
+    "mean_shap_septic": -0.000262,
+    "mean_shap_nonseptic": 0.00026
+   },
+   {
+    "feature": "Temp_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000544,
+    "mean_shap_septic": -8.3e-05,
+    "mean_shap_nonseptic": 4.6e-05
+   },
+   {
+    "feature": "Resp_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000538,
+    "mean_shap_septic": 3e-06,
+    "mean_shap_nonseptic": 3.5e-05
+   },
+   {
+    "feature": "SBP_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.000533,
+    "mean_shap_septic": 0.000187,
+    "mean_shap_nonseptic": 0.000107
+   },
+   {
+    "feature": "HR_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000528,
+    "mean_shap_septic": 0.000124,
+    "mean_shap_nonseptic": 0.000253
+   },
+   {
+    "feature": "Potassium_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000528,
+    "mean_shap_septic": 3.2e-05,
+    "mean_shap_nonseptic": -1.3e-05
+   },
+   {
+    "feature": "MAP_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000505,
+    "mean_shap_septic": 0.000142,
+    "mean_shap_nonseptic": 3e-05
+   },
+   {
+    "feature": "FiO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000456,
+    "mean_shap_septic": -0.00034,
+    "mean_shap_nonseptic": -0.000339
+   },
+   {
+    "feature": "Glucose_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000433,
+    "mean_shap_septic": 0.000101,
+    "mean_shap_nonseptic": -0.000169
+   },
+   {
+    "feature": "Calcium_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000384,
+    "mean_shap_septic": 0.000361,
+    "mean_shap_nonseptic": -4e-06
+   },
+   {
+    "feature": "TroponinI_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000382,
+    "mean_shap_septic": 0.000446,
+    "mean_shap_nonseptic": 0.000222
+   },
+   {
+    "feature": "Creatinine_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000367,
+    "mean_shap_septic": 9.5e-05,
+    "mean_shap_nonseptic": -6.9e-05
+   },
+   {
+    "feature": "Chloride_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000347,
+    "mean_shap_septic": 0.000312,
+    "mean_shap_nonseptic": 0.000352
+   },
+   {
+    "feature": "Resp_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000325,
+    "mean_shap_septic": -0.000202,
+    "mean_shap_nonseptic": -0.000132
+   },
+   {
+    "feature": "PaCO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000321,
+    "mean_shap_septic": -8.2e-05,
+    "mean_shap_nonseptic": -0.000198
+   },
+   {
+    "feature": "HCO3_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000308,
+    "mean_shap_septic": 0.000248,
+    "mean_shap_nonseptic": 0.000332
+   },
+   {
+    "feature": "SaO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.00029,
+    "mean_shap_septic": 0.000209,
+    "mean_shap_nonseptic": -0.000125
+   },
+   {
+    "feature": "O2Sat_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000287,
+    "mean_shap_septic": 2.5e-05,
+    "mean_shap_nonseptic": 9.4e-05
+   },
+   {
+    "feature": "Phosphate_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000273,
+    "mean_shap_septic": -9.5e-05,
+    "mean_shap_nonseptic": -0.000216
+   },
+   {
+    "feature": "PaCO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000272,
+    "mean_shap_septic": -1.6e-05,
+    "mean_shap_nonseptic": 7e-06
+   },
+   {
+    "feature": "Magnesium_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000269,
+    "mean_shap_septic": -1.2e-05,
+    "mean_shap_nonseptic": 2.1e-05
+   },
+   {
+    "feature": "MAP_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000258,
+    "mean_shap_septic": -2.9e-05,
+    "mean_shap_nonseptic": -0.000166
+   },
+   {
+    "feature": "Hgb_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000253,
+    "mean_shap_septic": 2.9e-05,
+    "mean_shap_nonseptic": 2.1e-05
+   },
+   {
+    "feature": "O2Sat_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000244,
+    "mean_shap_septic": -4e-06,
+    "mean_shap_nonseptic": -9.1e-05
+   },
+   {
+    "feature": "WBC_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000226,
+    "mean_shap_septic": 0.000133,
+    "mean_shap_nonseptic": 3.9e-05
+   },
+   {
+    "feature": "SBP_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000224,
+    "mean_shap_septic": -9e-05,
+    "mean_shap_nonseptic": -5.1e-05
+   },
+   {
+    "feature": "Bilirubin_direct",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.000222,
+    "mean_shap_septic": 0.000176,
+    "mean_shap_nonseptic": 0.000173
+   },
+   {
+    "feature": "Resp_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000213,
+    "mean_shap_septic": -0.000153,
+    "mean_shap_nonseptic": -0.000133
+   },
+   {
+    "feature": "MAP_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000212,
+    "mean_shap_septic": 3e-05,
+    "mean_shap_nonseptic": 0.000152
+   },
+   {
+    "feature": "Creatinine_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 0.000188,
+    "mean_shap_septic": -6.1e-05,
+    "mean_shap_nonseptic": 7.7e-05
+   },
+   {
+    "feature": "pH_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000178,
+    "mean_shap_septic": -4.5e-05,
+    "mean_shap_nonseptic": 4e-06
+   },
+   {
+    "feature": "Platelets_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000173,
+    "mean_shap_septic": -3.7e-05,
+    "mean_shap_nonseptic": 4.4e-05
+   },
+   {
+    "feature": "Calcium_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.00015,
+    "mean_shap_septic": 0.000107,
+    "mean_shap_nonseptic": -3.1e-05
+   },
+   {
+    "feature": "Alkalinephos_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000142,
+    "mean_shap_septic": -9e-06,
+    "mean_shap_nonseptic": 7.4e-05
+   },
+   {
+    "feature": "FiO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000139,
+    "mean_shap_septic": 5.9e-05,
+    "mean_shap_nonseptic": 4.4e-05
+   },
+   {
+    "feature": "Hct_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000136,
+    "mean_shap_septic": 3.3e-05,
+    "mean_shap_nonseptic": 2e-05
+   },
+   {
+    "feature": "PTT_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000118,
+    "mean_shap_septic": -4.5e-05,
+    "mean_shap_nonseptic": 5.8e-05
+   },
+   {
+    "feature": "DBP_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.000118,
+    "mean_shap_septic": -6.6e-05,
+    "mean_shap_nonseptic": 2.8e-05
+   },
+   {
+    "feature": "AST_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000112,
+    "mean_shap_septic": 0.000117,
+    "mean_shap_nonseptic": -4.9e-05
+   },
+   {
+    "feature": "Phosphate_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000111,
+    "mean_shap_septic": 3.4e-05,
+    "mean_shap_nonseptic": 3.4e-05
+   },
+   {
+    "feature": "BaseExcess_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000109,
+    "mean_shap_septic": 9.5e-05,
+    "mean_shap_nonseptic": 7.3e-05
+   },
+   {
+    "feature": "SaO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000106,
+    "mean_shap_septic": 2.4e-05,
+    "mean_shap_nonseptic": 4e-05
+   },
+   {
+    "feature": "Chloride_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.000104,
+    "mean_shap_septic": -2.4e-05,
+    "mean_shap_nonseptic": 2.9e-05
+   },
+   {
+    "feature": "WBC_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 9.6e-05,
+    "mean_shap_septic": 7e-06,
+    "mean_shap_nonseptic": 6e-05
+   },
+   {
+    "feature": "Glucose_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 9.3e-05,
+    "mean_shap_septic": 6.2e-05,
+    "mean_shap_nonseptic": 1.9e-05
+   },
+   {
+    "feature": "BUN_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 8.3e-05,
+    "mean_shap_septic": 1e-06,
+    "mean_shap_nonseptic": -3.2e-05
+   },
+   {
+    "feature": "Alkalinephos_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 8.2e-05,
+    "mean_shap_septic": 5.7e-05,
+    "mean_shap_nonseptic": -2.3e-05
+   },
+   {
+    "feature": "pH_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 7.8e-05,
+    "mean_shap_septic": -2.3e-05,
+    "mean_shap_nonseptic": -5.7e-05
+   },
+   {
+    "feature": "Bilirubin_total_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 7.8e-05,
+    "mean_shap_septic": 1.7e-05,
+    "mean_shap_nonseptic": 1e-06
+   },
+   {
+    "feature": "Bilirubin_direct_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 7.1e-05,
+    "mean_shap_septic": 6.6e-05,
+    "mean_shap_nonseptic": 1.3e-05
+   },
+   {
+    "feature": "AST_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 6.7e-05,
+    "mean_shap_septic": 4.7e-05,
+    "mean_shap_nonseptic": -1.9e-05
+   },
+   {
+    "feature": "WBC_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 6.4e-05,
+    "mean_shap_septic": 2.6e-05,
+    "mean_shap_nonseptic": 3.1e-05
+   },
+   {
+    "feature": "HCO3_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 6e-05,
+    "mean_shap_septic": -5.7e-05,
+    "mean_shap_nonseptic": -5e-05
+   },
+   {
+    "feature": "Potassium_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5.9e-05,
+    "mean_shap_septic": -1.7e-05,
+    "mean_shap_nonseptic": 2.5e-05
+   },
+   {
+    "feature": "HR_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5.8e-05,
+    "mean_shap_septic": -1.1e-05,
+    "mean_shap_nonseptic": -2.4e-05
+   },
+   {
+    "feature": "TroponinI_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5.7e-05,
+    "mean_shap_septic": -9.7e-05,
+    "mean_shap_nonseptic": -1.1e-05
+   },
+   {
+    "feature": "Lactate_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 5.2e-05,
+    "mean_shap_septic": 3e-06,
+    "mean_shap_nonseptic": 2.6e-05
+   },
+   {
+    "feature": "Magnesium_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5e-05,
+    "mean_shap_septic": -1.2e-05,
+    "mean_shap_nonseptic": -2.6e-05
+   },
+   {
+    "feature": "Creatinine_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 4e-05,
+    "mean_shap_septic": 1.3e-05,
+    "mean_shap_nonseptic": -4e-06
+   },
+   {
+    "feature": "Hgb_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 3.9e-05,
+    "mean_shap_septic": 4e-06,
+    "mean_shap_nonseptic": 3e-06
+   },
+   {
+    "feature": "Bilirubin_total_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 3.7e-05,
+    "mean_shap_septic": 3.1e-05,
+    "mean_shap_nonseptic": -8e-06
+   },
+   {
+    "feature": "Fibrinogen_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 3.6e-05,
+    "mean_shap_septic": 3e-06,
+    "mean_shap_nonseptic": 1e-05
+   },
+   {
+    "feature": "Platelets_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 3.5e-05,
+    "mean_shap_septic": 1.2e-05,
+    "mean_shap_nonseptic": 5e-06
+   },
+   {
+    "feature": "SaO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 3.5e-05,
+    "mean_shap_septic": 2e-06,
+    "mean_shap_nonseptic": -1.5e-05
+   },
+   {
+    "feature": "Chloride_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 3.1e-05,
+    "mean_shap_septic": 3.2e-05,
+    "mean_shap_nonseptic": 2.5e-05
+   },
+   {
+    "feature": "Hct_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 2.9e-05,
+    "mean_shap_septic": 1.3e-05,
+    "mean_shap_nonseptic": 1e-06
+   },
+   {
+    "feature": "BaseExcess_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 2.7e-05,
+    "mean_shap_septic": -2.6e-05,
+    "mean_shap_nonseptic": -1.1e-05
+   },
+   {
+    "feature": "Fibrinogen_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 1.9e-05,
+    "mean_shap_septic": 2e-06,
+    "mean_shap_nonseptic": 4e-06
+   },
+   {
+    "feature": "PTT_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 1.6e-05,
+    "mean_shap_septic": -1e-05,
+    "mean_shap_nonseptic": -1.3e-05
+   },
+   {
+    "feature": "TroponinI_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 1.4e-05,
+    "mean_shap_septic": -8e-06,
+    "mean_shap_nonseptic": -1.3e-05
+   },
+   {
+    "feature": "BUN_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 1.3e-05,
+    "mean_shap_septic": 3e-06,
+    "mean_shap_nonseptic": 3e-06
+   },
+   {
+    "feature": "EtCO2_gap",
+    "subgroup": "gaps",
+    "group": "measurement pattern",
+    "importance": 1.2e-05,
+    "mean_shap_septic": -1.7e-05,
+    "mean_shap_nonseptic": -3e-06
+   },
+   {
+    "feature": "Phosphate_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 6e-06,
+    "mean_shap_septic": 1e-06,
+    "mean_shap_nonseptic": 2e-06
+   },
+   {
+    "feature": "Bilirubin_direct_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 5e-06,
+    "mean_shap_septic": -7e-06,
+    "mean_shap_nonseptic": -0.0
+   },
+   {
+    "feature": "Bilirubin_direct_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 5e-06,
+    "mean_shap_septic": 5e-06,
+    "mean_shap_nonseptic": -1e-06
+   },
+   {
+    "feature": "Fibrinogen_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 2e-06,
+    "mean_shap_septic": -0.0,
+    "mean_shap_nonseptic": 0.0
+   },
+   {
+    "feature": "EtCO2_delta",
+    "subgroup": "deltas",
+    "group": "clinical values",
+    "importance": 0.0,
+    "mean_shap_septic": 0.0,
+    "mean_shap_nonseptic": 0.0
+   },
+   {
+    "feature": "EtCO2",
+    "subgroup": "values",
+    "group": "clinical values",
+    "importance": 0.0,
+    "mean_shap_septic": 0.0,
+    "mean_shap_nonseptic": 0.0
+   },
+   {
+    "feature": "EtCO2_diff3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.0,
+    "mean_shap_septic": 0.0,
+    "mean_shap_nonseptic": 0.0
+   },
+   {
+    "feature": "EtCO2_std3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.0,
+    "mean_shap_septic": 0.0,
+    "mean_shap_nonseptic": 0.0
+   },
+   {
+    "feature": "EtCO2_mean3h",
+    "subgroup": "rolling",
+    "group": "clinical values",
+    "importance": 0.0,
+    "mean_shap_septic": 0.0,
+    "mean_shap_nonseptic": 0.0
+   },
+   {
+    "feature": "EtCO2_mask",
+    "subgroup": "masks",
+    "group": "measurement pattern",
+    "importance": 0.0,
+    "mean_shap_septic": 0.0,
+    "mean_shap_nonseptic": 0.0
+   }
+  ]
+ }
+}

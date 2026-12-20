@@ -1,0 +1,997 @@
+{
+ "settings": {
+  "threshold": 0.0318,
+  "medium": 0.0539,
+  "high": 0.1128,
+  "K": 6.0,
+  "delta": 0.2
+ },
+ "vitals": [
+  "HR",
+  "O2Sat",
+  "Temp",
+  "SBP",
+  "MAP",
+  "DBP",
+  "Resp",
+  "EtCO2"
+ ],
+ "labs": [
+  "BaseExcess",
+  "HCO3",
+  "FiO2",
+  "pH",
+  "PaCO2",
+  "SaO2",
+  "AST",
+  "BUN",
+  "Alkalinephos",
+  "Calcium",
+  "Chloride",
+  "Creatinine",
+  "Bilirubin_direct",
+  "Glucose",
+  "Lactate",
+  "Magnesium",
+  "Phosphate",
+  "Potassium",
+  "Bilirubin_total",
+  "TroponinI",
+  "Hct",
+  "Hgb",
+  "PTT",
+  "WBC",
+  "Fibrinogen",
+  "Platelets"
+ ],
+ "patients": {
+  "p003729": {
+   "septic": true,
+   "n_hours": 96,
+   "age": 77,
+   "gender": "Female",
+   "unit": "Unknown",
+   "first_label_hour": 86,
+   "onset_hour": 92,
+   "first_alert_hour": 95,
+   "lead_first_true_alert": -3,
+   "shap": {
+    "31": [
+     {
+      "feature": "PaCO2",
+      "value": 0.01463
+     },
+     {
+      "feature": "Creatinine",
+      "value": -0.01062
+     },
+     {
+      "feature": "Temp_std3h",
+      "value": 0.00958
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.00926
+     },
+     {
+      "feature": "DBP_mean3h",
+      "value": -0.0088
+     }
+    ],
+    "63": [
+     {
+      "feature": "MAP_mean3h",
+      "value": -0.02261
+     },
+     {
+      "feature": "MAP",
+      "value": -0.0176
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.01046
+     },
+     {
+      "feature": "Gender",
+      "value": -0.00734
+     },
+     {
+      "feature": "Lactate_max",
+      "value": 0.00708
+     }
+    ],
+    "95": [
+     {
+      "feature": "HCO3",
+      "value": 0.01247
+     },
+     {
+      "feature": "Temp_min",
+      "value": -0.0091
+     },
+     {
+      "feature": "SBP_gap",
+      "value": 0.00865
+     },
+     {
+      "feature": "pH_gap",
+      "value": -0.00737
+     },
+     {
+      "feature": "DBP_mean3h",
+      "value": -0.0066
+     }
+    ]
+   }
+  },
+  "p013391": {
+   "septic": true,
+   "n_hours": 108,
+   "age": 76,
+   "gender": "Female",
+   "unit": "Unknown",
+   "first_label_hour": 98,
+   "onset_hour": 104,
+   "first_alert_hour": 12,
+   "lead_first_true_alert": 6,
+   "shap": {
+    "12": [
+     {
+      "feature": "FiO2_gap",
+      "value": 0.01772
+     },
+     {
+      "feature": "pH_gap",
+      "value": 0.01454
+     },
+     {
+      "feature": "BUN",
+      "value": 0.01251
+     },
+     {
+      "feature": "HCO3",
+      "value": 0.01226
+     },
+     {
+      "feature": "Lactate_gap",
+      "value": 0.01173
+     }
+    ],
+    "35": [
+     {
+      "feature": "BaseExcess",
+      "value": -0.02059
+     },
+     {
+      "feature": "pH_gap",
+      "value": 0.01388
+     },
+     {
+      "feature": "Lactate_gap",
+      "value": 0.01328
+     },
+     {
+      "feature": "HCO3",
+      "value": 0.01183
+     },
+     {
+      "feature": "HCO3_gap",
+      "value": -0.01159
+     }
+    ],
+    "71": [
+     {
+      "feature": "BaseExcess",
+      "value": -0.02527
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.02086
+     },
+     {
+      "feature": "HR",
+      "value": -0.01127
+     },
+     {
+      "feature": "EtCO2_gap",
+      "value": -0.01104
+     },
+     {
+      "feature": "DBP_mean3h",
+      "value": -0.01037
+     }
+    ]
+   }
+  },
+  "p000765": {
+   "septic": true,
+   "n_hours": 62,
+   "age": 47,
+   "gender": "Female",
+   "unit": "MICU",
+   "first_label_hour": 53,
+   "onset_hour": 59,
+   "first_alert_hour": 1,
+   "lead_first_true_alert": 9,
+   "shap": {
+    "4": [
+     {
+      "feature": "BaseExcess",
+      "value": 0.02186
+     },
+     {
+      "feature": "HR",
+      "value": 0.01532
+     },
+     {
+      "feature": "SBP_gap",
+      "value": 0.01499
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.01164
+     },
+     {
+      "feature": "O2Sat_std3h",
+      "value": 0.01039
+     }
+    ],
+    "20": [
+     {
+      "feature": "SBP_gap",
+      "value": 0.03889
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.02098
+     },
+     {
+      "feature": "BaseExcess",
+      "value": 0.01593
+     },
+     {
+      "feature": "HR",
+      "value": 0.01269
+     },
+     {
+      "feature": "Hgb",
+      "value": 0.01207
+     }
+    ],
+    "40": [
+     {
+      "feature": "PaCO2",
+      "value": -0.04928
+     },
+     {
+      "feature": "Resp_mean3h",
+      "value": 0.01561
+     },
+     {
+      "feature": "BaseExcess",
+      "value": 0.01417
+     },
+     {
+      "feature": "BUN",
+      "value": 0.01399
+     },
+     {
+      "feature": "pH_gap",
+      "value": 0.01254
+     }
+    ]
+   }
+  },
+  "p007552": {
+   "septic": true,
+   "n_hours": 218,
+   "age": 58,
+   "gender": "Male",
+   "unit": "MICU",
+   "first_label_hour": 209,
+   "onset_hour": 215,
+   "first_alert_hour": 32,
+   "lead_first_true_alert": 11,
+   "shap": {
+    "72": [
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.01389
+     },
+     {
+      "feature": "Temp",
+      "value": 0.01056
+     },
+     {
+      "feature": "EtCO2_gap",
+      "value": -0.00784
+     },
+     {
+      "feature": "BaseExcess",
+      "value": -0.00783
+     },
+     {
+      "feature": "WBC",
+      "value": 0.00777
+     }
+    ],
+    "143": [
+     {
+      "feature": "Temp",
+      "value": 0.02323
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.02317
+     },
+     {
+      "feature": "HCO3",
+      "value": -0.00979
+     },
+     {
+      "feature": "Temp_max",
+      "value": -0.00702
+     },
+     {
+      "feature": "Chloride",
+      "value": 0.00655
+     }
+    ],
+    "171": [
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.0318
+     },
+     {
+      "feature": "Temp",
+      "value": 0.03055
+     },
+     {
+      "feature": "Chloride",
+      "value": 0.01037
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.00975
+     },
+     {
+      "feature": "Temp_max",
+      "value": -0.00861
+     }
+    ]
+   }
+  },
+  "p119749": {
+   "septic": true,
+   "n_hours": 169,
+   "age": 71,
+   "gender": "Female",
+   "unit": "SICU",
+   "first_label_hour": 159,
+   "onset_hour": 165,
+   "first_alert_hour": 19,
+   "lead_first_true_alert": 12,
+   "shap": {
+    "55": [
+     {
+      "feature": "AST",
+      "value": -0.03831
+     },
+     {
+      "feature": "HR_min",
+      "value": -0.021
+     },
+     {
+      "feature": "Lactate_max",
+      "value": -0.01537
+     },
+     {
+      "feature": "lab_count",
+      "value": 0.0138
+     },
+     {
+      "feature": "Calcium",
+      "value": -0.0135
+     }
+    ],
+    "111": [
+     {
+      "feature": "Resp",
+      "value": 0.00859
+     },
+     {
+      "feature": "lab_count",
+      "value": -0.00767
+     },
+     {
+      "feature": "pH_gap",
+      "value": 0.00715
+     },
+     {
+      "feature": "Bilirubin_total",
+      "value": -0.007
+     },
+     {
+      "feature": "Lactate_gap",
+      "value": 0.00614
+     }
+    ],
+    "163": [
+     {
+      "feature": "FiO2_gap",
+      "value": 0.01888
+     },
+     {
+      "feature": "pH_gap",
+      "value": 0.01413
+     },
+     {
+      "feature": "Lactate_gap",
+      "value": 0.01369
+     },
+     {
+      "feature": "lab_count",
+      "value": -0.00585
+     },
+     {
+      "feature": "SaO2_gap",
+      "value": 0.0056
+     }
+    ]
+   }
+  },
+  "p004071": {
+   "septic": true,
+   "n_hours": 32,
+   "age": 78,
+   "gender": "Female",
+   "unit": "MICU",
+   "first_label_hour": 22,
+   "onset_hour": 28,
+   "first_alert_hour": null,
+   "lead_first_true_alert": null,
+   "shap": {
+    "4": [
+     {
+      "feature": "HR",
+      "value": -0.01656
+     },
+     {
+      "feature": "HR_mean3h",
+      "value": -0.01182
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.00972
+     },
+     {
+      "feature": "Temp_diff3h",
+      "value": 0.00966
+     },
+     {
+      "feature": "Unit2",
+      "value": 0.00942
+     }
+    ],
+    "10": [
+     {
+      "feature": "FiO2_gap",
+      "value": -0.00955
+     },
+     {
+      "feature": "Unit2",
+      "value": 0.00733
+     },
+     {
+      "feature": "Temp_max",
+      "value": -0.007
+     },
+     {
+      "feature": "HR_min",
+      "value": 0.00678
+     },
+     {
+      "feature": "WBC_max",
+      "value": -0.00646
+     }
+    ],
+    "20": [
+     {
+      "feature": "HR_min",
+      "value": 0.01022
+     },
+     {
+      "feature": "Temp_max",
+      "value": -0.00881
+     },
+     {
+      "feature": "WBC_max",
+      "value": -0.00709
+     },
+     {
+      "feature": "HR",
+      "value": -0.00707
+     },
+     {
+      "feature": "Unit2",
+      "value": 0.00702
+     }
+    ]
+   }
+  },
+  "p109687": {
+   "septic": false,
+   "n_hours": 53,
+   "age": 74,
+   "gender": "Male",
+   "unit": "Unknown",
+   "first_label_hour": null,
+   "onset_hour": null,
+   "first_alert_hour": 11,
+   "lead_first_true_alert": null,
+   "shap": {
+    "12": [
+     {
+      "feature": "Resp_min",
+      "value": 0.01671
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.00905
+     },
+     {
+      "feature": "Resp_mean3h",
+      "value": 0.00838
+     },
+     {
+      "feature": "BUN",
+      "value": 0.0081
+     },
+     {
+      "feature": "Glucose_gap",
+      "value": -0.00754
+     }
+    ],
+    "17": [
+     {
+      "feature": "Resp_min",
+      "value": 0.03084
+     },
+     {
+      "feature": "BUN",
+      "value": 0.01277
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.008
+     },
+     {
+      "feature": "Resp_mean3h",
+      "value": 0.00728
+     },
+     {
+      "feature": "Age",
+      "value": -0.00601
+     }
+    ],
+    "34": [
+     {
+      "feature": "Resp_min",
+      "value": 0.02349
+     },
+     {
+      "feature": "WBC",
+      "value": -0.00823
+     },
+     {
+      "feature": "WBC_max",
+      "value": -0.00816
+     },
+     {
+      "feature": "Resp",
+      "value": 0.00723
+     },
+     {
+      "feature": "Resp_mean3h",
+      "value": 0.00703
+     }
+    ]
+   }
+  },
+  "p015440": {
+   "septic": false,
+   "n_hours": 37,
+   "age": 55,
+   "gender": "Male",
+   "unit": "Unknown",
+   "first_label_hour": null,
+   "onset_hour": null,
+   "first_alert_hour": 0,
+   "lead_first_true_alert": null,
+   "shap": {
+    "5": [
+     {
+      "feature": "HospAdmTime",
+      "value": 0.03362
+     },
+     {
+      "feature": "Temp_max",
+      "value": 0.01521
+     },
+     {
+      "feature": "BUN",
+      "value": 0.01335
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.00741
+     },
+     {
+      "feature": "Gender",
+      "value": 0.00719
+     }
+    ],
+    "12": [
+     {
+      "feature": "HospAdmTime",
+      "value": 0.02689
+     },
+     {
+      "feature": "Temp_max",
+      "value": 0.02171
+     },
+     {
+      "feature": "BUN",
+      "value": 0.01544
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.01155
+     },
+     {
+      "feature": "HCO3",
+      "value": -0.0091
+     }
+    ],
+    "24": [
+     {
+      "feature": "Temp_max",
+      "value": 0.02783
+     },
+     {
+      "feature": "BUN",
+      "value": 0.01561
+     },
+     {
+      "feature": "Temp",
+      "value": 0.01347
+     },
+     {
+      "feature": "HospAdmTime",
+      "value": 0.01227
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.01074
+     }
+    ]
+   }
+  },
+  "p103759": {
+   "septic": false,
+   "n_hours": 48,
+   "age": 54,
+   "gender": "Male",
+   "unit": "SICU",
+   "first_label_hour": null,
+   "onset_hour": null,
+   "first_alert_hour": 7,
+   "lead_first_true_alert": null,
+   "shap": {
+    "8": [
+     {
+      "feature": "BUN",
+      "value": 0.02396
+     },
+     {
+      "feature": "Creatinine_max",
+      "value": 0.01521
+     },
+     {
+      "feature": "Creatinine_min",
+      "value": 0.01497
+     },
+     {
+      "feature": "AST_gap",
+      "value": 0.0093
+     },
+     {
+      "feature": "Temp",
+      "value": 0.00798
+     }
+    ],
+    "16": [
+     {
+      "feature": "BUN",
+      "value": 0.04194
+     },
+     {
+      "feature": "Creatinine_max",
+      "value": 0.01666
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.01628
+     },
+     {
+      "feature": "Potassium",
+      "value": -0.01466
+     },
+     {
+      "feature": "Temp_mean3h",
+      "value": -0.01189
+     }
+    ],
+    "31": [
+     {
+      "feature": "BUN",
+      "value": 0.0524
+     },
+     {
+      "feature": "Creatinine_max",
+      "value": 0.02268
+     },
+     {
+      "feature": "Potassium",
+      "value": -0.01944
+     },
+     {
+      "feature": "Temp_max",
+      "value": -0.01899
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.01855
+     }
+    ]
+   }
+  },
+  "p009184": {
+   "septic": false,
+   "n_hours": 53,
+   "age": 70,
+   "gender": "Female",
+   "unit": "SICU",
+   "first_label_hour": null,
+   "onset_hour": null,
+   "first_alert_hour": null,
+   "lead_first_true_alert": null,
+   "shap": {
+    "0": [
+     {
+      "feature": "Unit2",
+      "value": -0.00314
+     },
+     {
+      "feature": "MAP_min",
+      "value": 0.0016
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.00145
+     },
+     {
+      "feature": "Temp_mask",
+      "value": 0.00139
+     },
+     {
+      "feature": "Age",
+      "value": -0.0012
+     }
+    ],
+    "17": [
+     {
+      "feature": "pH_gap",
+      "value": 0.01014
+     },
+     {
+      "feature": "Potassium",
+      "value": 0.00933
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.00575
+     },
+     {
+      "feature": "Unit2",
+      "value": -0.00515
+     },
+     {
+      "feature": "DBP_mean3h",
+      "value": 0.00501
+     }
+    ],
+    "34": [
+     {
+      "feature": "Temp_mean3h",
+      "value": 0.01885
+     },
+     {
+      "feature": "BUN",
+      "value": -0.01788
+     },
+     {
+      "feature": "HR",
+      "value": -0.01183
+     },
+     {
+      "feature": "pH_gap",
+      "value": 0.01174
+     },
+     {
+      "feature": "FiO2",
+      "value": 0.01097
+     }
+    ]
+   }
+  },
+  "p109224": {
+   "septic": false,
+   "n_hours": 25,
+   "age": 76,
+   "gender": "Female",
+   "unit": "SICU",
+   "first_label_hour": null,
+   "onset_hour": null,
+   "first_alert_hour": null,
+   "lead_first_true_alert": null,
+   "shap": {
+    "0": [
+     {
+      "feature": "Unit2",
+      "value": -0.00324
+     },
+     {
+      "feature": "HospAdmTime",
+      "value": 0.00213
+     },
+     {
+      "feature": "Age",
+      "value": -0.00186
+     },
+     {
+      "feature": "MAP_min",
+      "value": 0.00165
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.00148
+     }
+    ],
+    "8": [
+     {
+      "feature": "Resp_min",
+      "value": -0.01551
+     },
+     {
+      "feature": "Temp_mask",
+      "value": -0.01301
+     },
+     {
+      "feature": "Calcium",
+      "value": -0.01299
+     },
+     {
+      "feature": "Glucose_gap",
+      "value": -0.00611
+     },
+     {
+      "feature": "Temp_gap",
+      "value": -0.00599
+     }
+    ],
+    "16": [
+     {
+      "feature": "Resp_min",
+      "value": -0.01215
+     },
+     {
+      "feature": "Calcium",
+      "value": -0.00592
+     },
+     {
+      "feature": "Glucose_gap",
+      "value": -0.00445
+     },
+     {
+      "feature": "WBC_max",
+      "value": 0.00412
+     },
+     {
+      "feature": "Temp_mask",
+      "value": -0.00326
+     }
+    ]
+   }
+  },
+  "p004080": {
+   "septic": false,
+   "n_hours": 41,
+   "age": 51,
+   "gender": "Female",
+   "unit": "SICU",
+   "first_label_hour": null,
+   "onset_hour": null,
+   "first_alert_hour": null,
+   "lead_first_true_alert": null,
+   "shap": {
+    "6": [
+     {
+      "feature": "pH_gap",
+      "value": 0.01065
+     },
+     {
+      "feature": "Potassium_delta",
+      "value": 0.00881
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": 0.00841
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.00792
+     },
+     {
+      "feature": "BUN",
+      "value": -0.00624
+     }
+    ],
+    "13": [
+     {
+      "feature": "pH_gap",
+      "value": 0.00811
+     },
+     {
+      "feature": "PTT",
+      "value": 0.00748
+     },
+     {
+      "feature": "Potassium",
+      "value": -0.00706
+     },
+     {
+      "feature": "Temp_std3h",
+      "value": 0.00668
+     },
+     {
+      "feature": "Glucose_gap",
+      "value": -0.00633
+     }
+    ],
+    "26": [
+     {
+      "feature": "PTT",
+      "value": 0.01824
+     },
+     {
+      "feature": "BUN",
+      "value": -0.00891
+     },
+     {
+      "feature": "FiO2_gap",
+      "value": -0.0077
+     },
+     {
+      "feature": "Resp_min",
+      "value": -0.00595
+     },
+     {
+      "feature": "HR",
+      "value": -0.00496
+     }
+    ]
+   }
+  }
+ }
+}
