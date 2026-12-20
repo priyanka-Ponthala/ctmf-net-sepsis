@@ -47,5 +47,10 @@ def summary() -> dict:
     return json.loads((DATA / "summary.json").read_text())
 
 
-def figure(name: str) -> Path:
-    return DATA / "figures" / name
+def level(risk: float, cfg: dict) -> str:
+    """Risk level of one hour. Below the alert threshold no alert is possible ("Normal")."""
+    if risk >= cfg["high"]:
+        return "High priority"
+    if risk >= cfg["medium"]:
+        return "Medium priority"
+    return "Low priority" if risk >= cfg["threshold"] else "Normal"

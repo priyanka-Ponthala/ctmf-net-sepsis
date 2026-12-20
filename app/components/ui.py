@@ -1,7 +1,7 @@
 """Small HTML building blocks: headers, KPI cards, badges, footer."""
 import streamlit as st
 
-from components.theme import MUTED, TIER
+from components.theme import LEVELS, MUTED, TEXT
 
 
 def header(title: str, subtitle: str) -> None:
@@ -17,8 +17,10 @@ def badge(text: str, color: str, large: bool = False) -> str:
     return f'<span class="badge{" badge-lg" if large else ""}" style="background:{color}">{text}</span>'
 
 
-def tier_badge(tier: str, large: bool = False) -> str:
-    return badge(tier, TIER[tier], large)
+def level_badge(level: str, large: bool = False) -> str:
+    color = LEVELS[level]
+    style = f"background:{color}" + (f";color:{TEXT}" if level == "Normal" else "")   # light text on slate
+    return f'<span class="badge{" badge-lg" if large else ""}" style="{style}">{level}</span>'
 
 
 def kpi(label: str, value: str, sub: str = "", value_is_html: bool = False) -> None:
@@ -36,6 +38,11 @@ def info_rows(rows: dict) -> None:
 
 def callout(text: str, warn: bool = False) -> None:
     st.markdown(f'<div class="callout{" callout-warn" if warn else ""}">{text}</div>', unsafe_allow_html=True)
+
+
+def brand() -> None:
+    st.markdown('<div class="brand"><div class="brand-title">🩺 CTMF-Net</div>'
+                '<div class="brand-sub">Sepsis Early Warning · Research demo</div></div>', unsafe_allow_html=True)
 
 
 def footer() -> None:

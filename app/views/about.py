@@ -29,18 +29,18 @@ with st.container(key="card_arch"):
     ui.section("Architecture", "Two branches read the same stay hour by hour; a learned gate mixes them per hour.")
     st.markdown(f"""
 <div class="arch">
-  <div class="arch-box" style="background:#F0FDFA;border:1px solid {CLINICAL}">
+  <div class="arch-box" style="background:rgba(34,211,238,.07);border:1px solid {CLINICAL}">
     <b style="color:{CLINICAL}">① Clinical Trajectory branch: what the numbers are</b><br>
     values · changes · running max/min · 3-h trends · age, unit (113 inputs)<br>
     <span class="arch-step">Linear 64 → 2 × causal Conv1D (k = 3) → GRU 64 → h<sub>c</sub></span>
   </div>
-  <div class="arch-box" style="background:#F5F3FF;border:1px solid {PATTERN}">
+  <div class="arch-box" style="background:rgba(167,139,250,.08);border:1px solid {PATTERN}">
     <b style="color:{PATTERN}">② Measurement Pattern branch: what was checked, and when</b><br>
     for each of 34 variables: measured now? · hours since last measured<br>
     <span class="arch-step">own Linear 2 → 8 per variable → Linear 64 → GRU 64 → h<sub>m</sub></span>
   </div>
 </div>
-<div class="arch-box" style="margin-top:12px;background:#F8FAFC;border:1px solid #CBD5E1;text-align:center">
+<div class="arch-box" style="margin-top:12px;background:rgba(148,163,184,.06);border:1px solid #334155;text-align:center">
   <b style="color:{PRIMARY}">③ Adaptive gated fusion</b> &nbsp; g = σ(W [h<sub>c</sub>; h<sub>m</sub>] + b), &nbsp;
   h = g · h<sub>c</sub> + (1 − g) · h<sub>m</sub> &nbsp; → &nbsp;
   <b>④ Head</b> → hourly risk → Platt calibration → prioritised alerts

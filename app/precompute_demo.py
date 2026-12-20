@@ -6,11 +6,11 @@ Picks 12 TEST patients of the main split (fixed seed): 6 septic with different l
 times (one of them missed) and 6 non-septic (3 with false alarms, 3 quiet), each >= 24 h.
 For them only, it reruns clean CTMF-Net to get the gate, reuses the saved calibrated
 risks and the alert rule of src/alerts.py, and runs SHAP at 3 hours per patient.
-Writes app/demo_data/: hours.parquet, patients.json, summary.json, figures/.
+Also 10-bin reliability tables (before/after Platt) for the calibration chart.
+Writes app/demo_data/: hours.parquet, patients.json, summary.json.
 """
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
@@ -25,6 +25,7 @@ import torch
 
 from src.alerts import add_timing, prioritize
 from src.dataset import PatientDataset, collate
+from src.evaluate import expected_calibration_error
 from src.explain import FEATURES, LastHourRisk, load_model, sequence
 from src.preprocess import LABS, PROC, SIGNALS, VITALS
 
@@ -130,6 +131,29 @@ def results_tables() -> dict:
     return out
 
 
+def reliability(y: np.ndarray, p: np.ndarray, bins: int = 10) -> dict:
+    """10 equal-count groups of hours: mean predicted risk, observed sepsis rate, number of hours.
+    (Equal-count, because after calibration almost all hours fall into one equal-width bin.)"""
+    groups = pd.qcut(p, bins, labels=False, duplicates="drop")
+    table = pd.DataFrame({"pred": p, "obs": y, "g": groups}).groupby("g").agg(
+        pred=("pred", "mean"), obs=("obs", "mean"), n=("obs", "size"))
+    return {"pred": table["pred"].round(6).tolist(), "obs": table["obs"].round(6).tolist(),
+            "n": table["n"].astype(int).tolist(), "ece": round(expected_calibration_error(y, p), 4)}
+
+
+def calibration_tables() -> dict:
+    """Before (raw score) and after Platt, from the saved calibrated TEST predictions (read-only)."""
+    out = {}
+    for scen in ("main", "cross_hospital"):
+        out[scen] = {}
+        for run, name in ((RUN, "CTMF-Net"), ("xgboost_clean", "XGBoost")):
+            d = pd.read_parquet(ROOT / "results" / "predictions" / f"{run}_{scen}_test_platt.parquet")
+            y = d["label"].to_numpy(int)
+            out[scen][name] = {"before": reliability(y, d["prob_raw"].to_numpy(float)),
+                               "after": reliability(y, d["prob"].to_numpy(float))}
+    return out
+
+
 def main() -> None:
     torch.set_num_threads(4)
     cfg = alert_settings()
@@ -178,12 +202,9 @@ def main() -> None:
     pd.concat(frames, ignore_index=True).to_parquet(OUT / "hours.parquet", index=False)
     (OUT / "patients.json").write_text(json.dumps({"settings": cfg, "vitals": VITALS, "labs": LABS,
                                                    "patients": meta}, indent=1))
-    summary = {"run": RUN, "settings": cfg, "models": model_summary(), **results_tables()}
+    summary = {"run": RUN, "settings": cfg, "models": model_summary(), **results_tables(),
+               "calibration": calibration_tables()}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    for scen in ("main", "cross_hospital"):
-        for run in (RUN, "xgboost_clean"):
-            name = f"calibration_{run}_{scen}.png"
-            shutil.copy(ROOT / "results" / "figures" / name, OUT / "figures" / name)
     print("Saved", *sorted(p.name for p in OUT.iterdir()))
 
 

@@ -35,7 +35,7 @@ with st.container(key="card_metrics"):
         col.plotly_chart(charts.metric_bars(models, metric, title), width="stretch", config=PLOTLY_CONFIG, theme=None, key=f"bar_{metric}")
 
 with st.container(key="card_table"):
-    ui.section("Results table", "Best value per column in bold. Teal edge = proposed model and ensemble.")
+    ui.section("Results table", "Best value per column in bold. Cyan edge = proposed model and ensemble.")
     metrics = [("auroc", "AUROC", True), ("auprc", "AUPRC", True), ("f1", "F1", False), ("utility", "Utility", True),
                ("precision", "Precision", False), ("recall", "Recall", False)]
     head = "".join(f"<th>{label}</th>" for _, label, _ in metrics)
@@ -56,7 +56,7 @@ with st.container(key="card_table"):
 left, right = st.columns([1, 1])
 with left, st.container(key="card_alerts"):
     ui.section("Alert burden", "Same calibrated risks and threshold; prioritisation adds a 6-h cooldown per patient "
-                               "(unless risk rises by 0.20 or turns High) and low/medium/high tiers.")
+                               "(unless risk rises by 0.20 or turns High) and low/medium/high priority levels.")
     alerts = S["alerts"][scen]
     st.plotly_chart(charts.alert_burden(alerts), width="stretch", config=PLOTLY_CONFIG, theme=None)
     rows = []
@@ -72,9 +72,13 @@ with left, st.container(key="card_alerts"):
 
 with right, st.container(key="card_calib"):
     ui.section("Calibration (CTMF-Net)", "Platt scaling fitted on validation, shown on test: "
-                                         "after calibration a 5% risk means about 5 in 100 such hours are septic.")
-    st.image(str(data.figure(f"calibration_{S['run']}_{scen}.png")), width="stretch")
+                                         "after calibration a 5% risk means about 5 in 100 such hours are septic. "
+                                         "Each dot = one tenth of the test hours.")
+    cal = S["calibration"][scen]
+    st.plotly_chart(charts.reliability(cal["CTMF-Net"], "CTMF-Net"), width="stretch", config=PLOTLY_CONFIG,
+                    theme=None, key="calib_ctmf")
     with st.expander("XGBoost calibration"):
-        st.image(str(data.figure(f"calibration_xgboost_clean_{scen}.png")), width="stretch")
+        st.plotly_chart(charts.reliability(cal["XGBoost"], "XGBoost"), width="stretch", config=PLOTLY_CONFIG,
+                        theme=None, key="calib_xgb")
 
 ui.footer()

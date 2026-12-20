@@ -6,6 +6,7 @@ charts in app/components/.
 """
 import streamlit as st
 
+from components import ui
 from components.theme import inject_css
 
 st.set_page_config(page_title="CTMF-Net · Sepsis Risk Monitor", page_icon="🩺", layout="wide",
@@ -18,4 +19,9 @@ pages = [
     st.Page("views/explainability.py", title="Explainability", icon=":material/psychology:", url_path="explainability"),
     st.Page("views/about.py", title="About", icon=":material/info:", url_path="about"),
 ]
-st.navigation(pages).run()
+nav = st.navigation(pages, position="hidden")        # hidden: we draw it ourselves, under the brand
+with st.sidebar:
+    ui.brand()
+    for page in pages:
+        st.page_link(page)
+nav.run()
