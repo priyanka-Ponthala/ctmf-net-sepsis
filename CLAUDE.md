@@ -64,8 +64,10 @@ AUROC, AUPRC (main metric), precision, recall, F1, confusion matrix, PhysioNet U
 - Alert rule: alert when calibrated risk ≥ threshold; cooldown K = 6 h per patient unless risk rises by a margin or crosses a critical threshold; priority tiers low/medium/high. Report alerts per 1000 patient-hours, false alerts per true alert, repeated-alert rate, % septic patients alerted ≥3 h and ≥6 h early, median lead time, false alarms per patient-hour.
 - SHAP: TreeExplainer for XGBoost; GradientExplainer on ~500–1000 test sequences for CTMF-Net; group features into clinical values vs measurement pattern. Gate analysis: mean gate value for septic vs non-septic hours.
 
-## Dashboard (app/dashboard.py, Streamlit)
-Reads saved test predictions only. Patient selector, hourly risk trend with threshold (Plotly), alert history with tiers, top SHAP features, branch contribution (gate), calibration curve, model comparison tab. Disclaimer: research prototype, not for clinical use.
+## Dashboard (app/streamlit_app.py, Streamlit)
+Run: `streamlit run app/streamlit_app.py`. Pages in `app/views/`, shared theme/charts in `app/components/`; data made by `app/precompute_demo.py`. Reads saved test predictions only.
+`app/demo_data/` (12 test patients, CC BY 4.0, credited in the footer) is committed on purpose so the app runs from a fresh clone.
+Patient selector, hourly risk trend with threshold (Plotly), alert history with tiers, top SHAP features, branch contribution (gate), calibration curve, model comparison tab. Disclaimer: research prototype, not for clinical use.
 
 ## Folder layout
 ```
@@ -77,7 +79,7 @@ src/  load_data.py  preprocess.py  flat_features.py  dataset.py
 notebooks/  01_eda.ipynb  colab_train.ipynb
 results/  runs.csv  figures/  logs/   (predictions/ and runs_quick.csv git-ignored)
 checkpoints/                      (git-ignored)
-app/  dashboard.py
+app/  streamlit_app.py  precompute_demo.py  views/  components/  demo_data/
 ```
 
 ## Environment

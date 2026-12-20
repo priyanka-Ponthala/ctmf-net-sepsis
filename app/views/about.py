@@ -4,7 +4,7 @@ import streamlit as st
 from components import ui
 from components.theme import CLINICAL, PATTERN, PRIMARY
 
-GITHUB_URL = "https://github.com/<your-username>/ctmf-net-sepsis"     # placeholder: put the real repository here
+GITHUB_URL = "https://github.com/priyanka-Ponthala/ctmf-net-sepsis"
 
 ui.header("About CTMF-Net", "Clinical Trajectory and Missingness Fusion Network: an explainable, missingness-aware model for early sepsis warning.")
 
@@ -51,10 +51,10 @@ c1, c2 = st.columns(2)
 with c1, st.container(key="card_goals"):
     ui.section("Objectives")
     st.markdown("""
-1. **Early, hourly prediction** of sepsis from ICU time series, using only past data.
-2. **Missingness-aware fusion**: learn from measurement patterns as well as values, with an adaptive gate.
-3. **Reliable alerts**: calibrated risks and a prioritised alert rule that limits alarm fatigue.
-4. **Explainability and generalisation**: SHAP and gate analysis, and testing on an unseen hospital.
+1. To develop a missingness-aware data pipeline that turns irregular PhysioNet 2019 records into causal hourly sequences with observation masks and time gaps.
+2. To design the CTMF-Net architecture in PyTorch, fusing a Temporal CNN-GRU clinical branch with a missingness encoder through adaptive gated fusion.
+3. To implement and optimize CTMF-Net with focal loss and weighted sampling, and enhance it with calibration, alert prioritization, SHAP and gate analysis.
+4. To evaluate and compare CTMF-Net with Logistic Regression, XGBoost and GRU-D using AUROC, AUPRC, F1 and Utility Score, with ablation and a cross-hospital test.
 """)
 with c2, st.container(key="card_limits"):
     ui.section("Limitations")
