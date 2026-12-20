@@ -33,7 +33,7 @@ def risk_chart(p: pd.DataFrame, i: int, meta: dict, cfg: dict) -> go.Figure:
              ("Medium priority", cfg["medium"], cfg["high"]), ("High priority", cfg["high"], top))
     fig = go.Figure()
     for name, lo, hi in bands:
-        fig.add_hrect(y0=lo * 100, y1=hi * 100, fillcolor=LEVELS[name], opacity=0.10, line_width=0, layer="below")
+        fig.add_hrect(y0=lo * 100, y1=hi * 100, fillcolor=LEVELS[name], opacity=0.15, line_width=0, layer="below")
         fig.add_annotation(x=1.005, xref="paper", y=(lo + hi) * 50, text=f"<b>{name.split()[0]}</b>", showarrow=False,
                            xanchor="left", font=dict(color=LEVELS[name] if name != "Normal" else MUTED, size=11))
     fig.add_hline(y=cfg["threshold"] * 100, line_dash="dash", line_color=MUTED, line_width=1.2)
@@ -143,7 +143,7 @@ def shap_bar(items: list) -> go.Figure:
 def gate_gauge(g: float) -> go.Figure:
     """Gate value as a dial: right = clinical values, left = measurement patterns."""
     fig = go.Figure(go.Indicator(
-        mode="gauge+number", value=g * 100, number=dict(suffix="%", font=dict(size=32, color=TEXT)),
+        mode="gauge+number", value=g * 100, number=dict(suffix="%", valueformat=".0f", font=dict(size=32, color=TEXT)),
         gauge=dict(axis=dict(range=[0, 100], showticklabels=False, ticks=""),
                    bar=dict(color=CLINICAL, thickness=0.28), bgcolor="rgba(0,0,0,0)",
                    steps=[dict(range=[0, 50], color="rgba(167,139,250,0.20)"),

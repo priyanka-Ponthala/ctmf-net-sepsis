@@ -96,7 +96,7 @@ with cols[0]:
     ui.kpi("Current risk", f"{row['risk']:.1%}",
            "above alert threshold" if row["risk"] >= cfg["threshold"] else "below alert threshold")
 with cols[1]:
-    ui.kpi("Risk tier", ui.level_badge(data.level(row["risk"], cfg), large=True),
+    ui.kpi("Risk level", ui.level_badge(data.level(row["risk"], cfg), large=True),
            f"alert threshold {cfg['threshold']:.1%}", value_is_html=True)
 with cols[2]:
     ui.kpi("Alerts fired", f"{int(seen['alert'].sum())}", f"of {n_alerts[pid]} in the whole stay")
