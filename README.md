@@ -1,10 +1,10 @@
-# CTMF-Net: Early Sepsis Risk Prediction from ICU Time-Series Data using Missingness-Aware Dual-Branch Deep Learning with Adaptive Gated Fusion and Explainability
+# Early Sepsis Risk Prediction from ICU Time-Series Data using Missingness-Aware Dual-Branch Deep Learning with Adaptive Gated Fusion and Explainability
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ctmf-net-sepsis.streamlit.app)
 
 **Live demo:** https://ctmf-net-sepsis.streamlit.app (12 precomputed test patients; no model runs in the browser app)
 
-**An hourly sepsis early-warning model that reads both what was measured in the ICU *and* when it was measured, with calibrated risks, prioritised alerts and explanations.**
+**CTMF-Net (Clinical Trajectory and Missingness Fusion Network): an hourly sepsis early-warning model that reads both what was measured in the ICU *and* when it was measured, with calibrated risks, prioritised alerts and explanations.**
 
 ![CTMF-Net dashboard: patient monitor](app/screenshots/1_patient_monitor.png)
 

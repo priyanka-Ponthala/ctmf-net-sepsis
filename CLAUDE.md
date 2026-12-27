@@ -1,4 +1,5 @@
-# CTMF-Net — Early Sepsis Risk Prediction (Major Project Phase-2)
+# Early Sepsis Risk Prediction from ICU Time-Series Data using Missingness-Aware Dual-Branch Deep Learning with Adaptive Gated Fusion and Explainability
+Model name: **CTMF-Net** (Clinical Trajectory and Missingness Fusion Network). Major Project Phase-2.
 
 ## What this project is
 Explainable dual-branch, missingness-aware deep learning with adaptive gated fusion for **hourly sepsis risk prediction** from ICU time series (PhysioNet/CinC 2019).

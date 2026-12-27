@@ -7,7 +7,7 @@ from components.theme import CLINICAL, PATTERN, PRIMARY
 GITHUB_URL = "https://github.com/priyanka-Ponthala/ctmf-net-sepsis"
 DEMO_URL = "https://ctmf-net-sepsis.streamlit.app"
 
-ui.header("About CTMF-Net", "Clinical Trajectory and Missingness Fusion Network: an explainable, missingness-aware model for early sepsis warning.")
+ui.header("About CTMF-Net", "Early Sepsis Risk Prediction from ICU Time-Series Data using Missingness-Aware Dual-Branch Deep Learning with Adaptive Gated Fusion and Explainability. CTMF-Net = Clinical Trajectory and Missingness Fusion Network.")
 
 c1, c2 = st.columns([3, 2])
 with c1, st.container(key="card_problem"):
