@@ -1,0 +1,7 @@
+# Dashboard only (Streamlit Community Cloud reads this file, next to streamlit_app.py).
+# The full project (training, SHAP) uses ../requirements.txt.
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2
+pyarrow==26.0.1
+numpy==2.4.6
