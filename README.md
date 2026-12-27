@@ -111,7 +111,7 @@ src/
   final_report.py  evaluate_sepsis_score.py (official challenge scoring)
 app/             streamlit_app.py  views/  components/  demo_data/  precompute_demo.py
 results/         runs.csv  final/  figures/  logs/
-notebooks/       01_eda.ipynb  colab_train.ipynb
+notebooks/       01_eda.ipynb
 data/            raw/  processed/   (not in git)
 ```
 
