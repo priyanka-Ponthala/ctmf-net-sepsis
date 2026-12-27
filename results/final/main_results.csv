@@ -1,0 +1,11 @@
+scenario,model,auroc_mean,auprc_mean,f1_mean,utility_mean,auroc_sd,auprc_sd,f1_sd,utility_sd,runs
+main,Logistic Regression,0.8085,0.1015,0.111,0.3612,,,,,single run (seed 42)
+main,XGBoost,0.8335,0.1243,0.1259,0.4007,,,,,single run (seed 42)
+main,GRU-D,0.8158,0.0994,0.1156,0.349,0.003,0.0028,0.0084,0.003,"mean ± SD, seeds 42/1/2"
+main,CTMF-Net,0.8133,0.106,0.1124,0.3539,0.002,0.0081,0.0074,0.0034,"mean ± SD, seeds 42/1/2"
+main,CTMF-Net + XGBoost,0.8378,0.1311,0.1186,0.4055,,,,,single run (seed 42)
+cross_hospital,Logistic Regression,0.6991,0.0485,0.1008,0.1792,,,,,single run (seed 42)
+cross_hospital,XGBoost,0.7768,0.0603,0.1084,0.2363,,,,,single run (seed 42)
+cross_hospital,GRU-D,0.7732,0.0578,0.0773,0.1805,0.011,0.0032,0.0116,0.0435,"mean ± SD, seeds 42/1/2"
+cross_hospital,CTMF-Net,0.7523,0.0591,0.0917,0.1778,0.0016,0.0038,0.0056,0.0063,"mean ± SD, seeds 42/1/2"
+cross_hospital,CTMF-Net + XGBoost,0.7843,0.0626,0.1112,0.2484,,,,,single run (seed 42)
