@@ -1,0 +1,38 @@
+device=cpu (threads=22) | patients train/val/test = 28235/6050/6051 | data loaded in 56s
+model=ctmf_net_lr5e-4_ema_clean_s1 | parameters=110,577
+epoch   1 | loss 0.03226 | val AUPRC 0.0180 * | 137s
+epoch   2 | loss 0.02002 | val AUPRC 0.0191 * | 137s
+epoch   3 | loss 0.01935 | val AUPRC 0.0205 * | 136s
+epoch   4 | loss 0.01961 | val AUPRC 0.0229 * | 144s
+epoch   5 | loss 0.01900 | val AUPRC 0.0264 * | 135s
+epoch   6 | loss 0.01870 | val AUPRC 0.0308 * | 135s
+epoch   7 | loss 0.01979 | val AUPRC 0.0353 * | 130s
+epoch   8 | loss 0.01935 | val AUPRC 0.0398 * | 133s
+epoch   9 | loss 0.01814 | val AUPRC 0.0446 * | 130s
+epoch  10 | loss 0.01845 | val AUPRC 0.0488 * | 135s
+epoch  11 | loss 0.01836 | val AUPRC 0.0561 * | 132s
+epoch  12 | loss 0.01801 | val AUPRC 0.0681 * | 136s
+epoch  13 | loss 0.01790 | val AUPRC 0.0781 * | 131s
+epoch  14 | loss 0.01816 | val AUPRC 0.0842 * | 131s
+epoch  15 | loss 0.01816 | val AUPRC 0.0880 * | 136s
+epoch  16 | loss 0.01743 | val AUPRC 0.0903 * | 134s
+epoch  17 | loss 0.01710 | val AUPRC 0.0920 * | 137s
+epoch  18 | loss 0.01723 | val AUPRC 0.0933 * | 130s
+epoch  19 | loss 0.01699 | val AUPRC 0.0942 * | 139s
+epoch  20 | loss 0.01744 | val AUPRC 0.0944 * | 137s
+epoch  21 | loss 0.01670 | val AUPRC 0.0940 | 140s
+epoch  22 | loss 0.01670 | val AUPRC 0.0935 | 131s
+epoch  23 | loss 0.01619 | val AUPRC 0.0926 | 136s
+epoch  24 | loss 0.01633 | val AUPRC 0.0913 | 138s
+epoch  25 | loss 0.01655 | val AUPRC 0.0903 | 129s
+epoch  26 | loss 0.01575 | val AUPRC 0.0892 | 128s
+epoch  27 | loss 0.01589 | val AUPRC 0.0876 | 137s
+epoch  28 | loss 0.01551 | val AUPRC 0.0858 | 132s
+epoch  29 | loss 0.01535 | val AUPRC 0.0840 | 132s
+epoch  30 | loss 0.01549 | val AUPRC 0.0825 | 134s
+early stopping: no improvement for 10 epochs
+
+best epoch 20 (val AUPRC 0.0944) | threshold 0.22 (val Utility 0.3497)
+TEST: auroc 0.8148 | auprc 0.1048 | utility 0.3507 | precision 0.0612 | recall 0.6189 | f1 0.1114
+95% CI: {"auroc_ci": [0.7978, 0.8323], "auprc_ci": [0.0897, 0.1242], "utility_ci": [0.3095, 0.3901]}
+total time 4402s | checkpoint checkpoints\ctmf_net_lr5e-4_ema_clean_s1_main.pt | row -> results\runs.csv

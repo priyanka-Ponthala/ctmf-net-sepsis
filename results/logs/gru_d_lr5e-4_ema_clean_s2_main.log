@@ -1,0 +1,42 @@
+device=cpu (threads=22) | patients train/val/test = 28235/6050/6051 | data loaded in 54s
+model=gru_d_lr5e-4_ema_clean_s2 | parameters=29,253
+epoch   1 | loss 0.03673 | val AUPRC 0.0162 * | 111s
+epoch   2 | loss 0.02063 | val AUPRC 0.0181 * | 121s
+epoch   3 | loss 0.02000 | val AUPRC 0.0206 * | 113s
+epoch   4 | loss 0.01958 | val AUPRC 0.0240 * | 111s
+epoch   5 | loss 0.01908 | val AUPRC 0.0280 * | 109s
+epoch   6 | loss 0.01900 | val AUPRC 0.0324 * | 118s
+epoch   7 | loss 0.01880 | val AUPRC 0.0372 * | 113s
+epoch   8 | loss 0.01832 | val AUPRC 0.0421 * | 112s
+epoch   9 | loss 0.01813 | val AUPRC 0.0469 * | 114s
+epoch  10 | loss 0.01837 | val AUPRC 0.0526 * | 113s
+epoch  11 | loss 0.01775 | val AUPRC 0.0579 * | 116s
+epoch  12 | loss 0.01798 | val AUPRC 0.0637 * | 110s
+epoch  13 | loss 0.01771 | val AUPRC 0.0691 * | 120s
+epoch  14 | loss 0.01749 | val AUPRC 0.0739 * | 112s
+epoch  15 | loss 0.01713 | val AUPRC 0.0779 * | 111s
+epoch  16 | loss 0.01702 | val AUPRC 0.0809 * | 115s
+epoch  17 | loss 0.01712 | val AUPRC 0.0831 * | 122s
+epoch  18 | loss 0.01699 | val AUPRC 0.0851 * | 115s
+epoch  19 | loss 0.01689 | val AUPRC 0.0870 * | 114s
+epoch  20 | loss 0.01606 | val AUPRC 0.0886 * | 111s
+epoch  21 | loss 0.01651 | val AUPRC 0.0895 * | 110s
+epoch  22 | loss 0.01645 | val AUPRC 0.0898 * | 118s
+epoch  23 | loss 0.01638 | val AUPRC 0.0902 * | 112s
+epoch  24 | loss 0.01636 | val AUPRC 0.0903 * | 113s
+epoch  25 | loss 0.01603 | val AUPRC 0.0903 | 114s
+epoch  26 | loss 0.01578 | val AUPRC 0.0900 | 112s
+epoch  27 | loss 0.01580 | val AUPRC 0.0895 | 111s
+epoch  28 | loss 0.01588 | val AUPRC 0.0889 | 116s
+epoch  29 | loss 0.01457 | val AUPRC 0.0882 | 120s
+epoch  30 | loss 0.01486 | val AUPRC 0.0876 | 114s
+epoch  31 | loss 0.01583 | val AUPRC 0.0869 | 110s
+epoch  32 | loss 0.01451 | val AUPRC 0.0859 | 116s
+epoch  33 | loss 0.01491 | val AUPRC 0.0850 | 112s
+epoch  34 | loss 0.01464 | val AUPRC 0.0841 | 119s
+early stopping: no improvement for 10 epochs
+
+best epoch 24 (val AUPRC 0.0903) | threshold 0.21 (val Utility 0.3429)
+TEST: auroc 0.8182 | auprc 0.0997 | utility 0.3481 | precision 0.0659 | recall 0.5935 | f1 0.1187
+95% CI: {"auroc_ci": [0.8031, 0.8342], "auprc_ci": [0.085, 0.1196], "utility_ci": [0.3093, 0.3875]}
+total time 4224s | checkpoint checkpoints\gru_d_lr5e-4_ema_clean_s2_main.pt | row -> results\runs.csv

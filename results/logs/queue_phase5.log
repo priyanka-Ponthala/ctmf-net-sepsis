@@ -6,3 +6,21 @@
 2026-12-20 16:43:52 5. ctmf_net_nogap_lr5e-4_ema_clean main exit 0
 2026-12-20 17:33:30 6. ctmf_net_clinical_lr5e-4_ema_clean cross_hospital exit 0
 2026-12-20 18:33:48 7. ctmf_net_missing_lr5e-4_ema_clean cross_hospital exit 0
+2026-12-26 21:44:32 queue started (PID 361)
+1. ctmf_net_clinical_lr5e-4_ema_clean main: already done, skipped
+2. ctmf_net_missing_lr5e-4_ema_clean main: already done, skipped
+3. ctmf_net_concat_lr5e-4_ema_clean main: already done, skipped
+4. ctmf_net_nomask_lr5e-4_ema_clean main: already done, skipped
+5. ctmf_net_nogap_lr5e-4_ema_clean main: already done, skipped
+6. ctmf_net_clinical_lr5e-4_ema_clean cross_hospital: already done, skipped
+7. ctmf_net_missing_lr5e-4_ema_clean cross_hospital: already done, skipped
+2026-12-26 22:58:25 8. ctmf_net_lr5e-4_ema_clean_s1 main exit 0
+2026-12-27 00:12:47 9. ctmf_net_lr5e-4_ema_clean_s1 cross_hospital exit 0
+2026-12-27 01:28:57 10. gru_d_lr5e-4_ema_clean_s1 main exit 0
+2026-12-27 02:47:34 11. gru_d_lr5e-4_ema_clean_s1 cross_hospital exit 0
+2026-12-27 03:59:00 12. ctmf_net_lr5e-4_ema_clean_s2 main exit 0
+2026-12-27 05:09:50 13. ctmf_net_lr5e-4_ema_clean_s2 cross_hospital exit 0
+2026-12-27 06:20:37 14. gru_d_lr5e-4_ema_clean_s2 main exit 0
+2026-12-27 07:35:01 15. gru_d_lr5e-4_ema_clean_s2 cross_hospital exit 0
+16. ctmf_net_w12 main: skipped (SKIP_W12=1)
+2026-12-27 07:35:01 queue ended, shutdown in 5 min

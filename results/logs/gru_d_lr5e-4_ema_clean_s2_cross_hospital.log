@@ -1,0 +1,40 @@
+device=cpu (threads=22) | patients train/val/test = 17285/3051/20000 | data loaded in 53s
+model=gru_d_lr5e-4_ema_clean_s2 | parameters=29,253
+epoch   1 | loss 0.03760 | val AUPRC 0.0202 * | 107s
+epoch   2 | loss 0.02208 | val AUPRC 0.0219 * | 113s
+epoch   3 | loss 0.02017 | val AUPRC 0.0243 * | 116s
+epoch   4 | loss 0.01993 | val AUPRC 0.0274 * | 114s
+epoch   5 | loss 0.01961 | val AUPRC 0.0317 * | 104s
+epoch   6 | loss 0.01923 | val AUPRC 0.0365 * | 114s
+epoch   7 | loss 0.01860 | val AUPRC 0.0425 * | 110s
+epoch   8 | loss 0.01891 | val AUPRC 0.0484 * | 109s
+epoch   9 | loss 0.01815 | val AUPRC 0.0540 * | 116s
+epoch  10 | loss 0.01814 | val AUPRC 0.0592 * | 112s
+epoch  11 | loss 0.01768 | val AUPRC 0.0655 * | 115s
+epoch  12 | loss 0.01699 | val AUPRC 0.0719 * | 118s
+epoch  13 | loss 0.01757 | val AUPRC 0.0795 * | 111s
+epoch  14 | loss 0.01733 | val AUPRC 0.0871 * | 113s
+epoch  15 | loss 0.01743 | val AUPRC 0.0944 * | 117s
+epoch  16 | loss 0.01724 | val AUPRC 0.1015 * | 115s
+epoch  17 | loss 0.01722 | val AUPRC 0.1080 * | 109s
+epoch  18 | loss 0.01659 | val AUPRC 0.1122 * | 116s
+epoch  19 | loss 0.01668 | val AUPRC 0.1159 * | 110s
+epoch  20 | loss 0.01615 | val AUPRC 0.1188 * | 112s
+epoch  21 | loss 0.01617 | val AUPRC 0.1203 * | 115s
+epoch  22 | loss 0.01600 | val AUPRC 0.1205 * | 111s
+epoch  23 | loss 0.01609 | val AUPRC 0.1201 | 112s
+epoch  24 | loss 0.01548 | val AUPRC 0.1199 | 111s
+epoch  25 | loss 0.01560 | val AUPRC 0.1193 | 110s
+epoch  26 | loss 0.01542 | val AUPRC 0.1184 | 111s
+epoch  27 | loss 0.01467 | val AUPRC 0.1174 | 119s
+epoch  28 | loss 0.01416 | val AUPRC 0.1164 | 112s
+epoch  29 | loss 0.01451 | val AUPRC 0.1154 | 111s
+epoch  30 | loss 0.01452 | val AUPRC 0.1138 | 116s
+epoch  31 | loss 0.01419 | val AUPRC 0.1125 | 110s
+epoch  32 | loss 0.01331 | val AUPRC 0.1102 | 116s
+early stopping: no improvement for 10 epochs
+
+best epoch 22 (val AUPRC 0.1205) | threshold 0.19 (val Utility 0.3608)
+TEST: auroc 0.7619 | auprc 0.0588 | utility 0.1458 | precision 0.0369 | recall 0.6019 | f1 0.0695
+95% CI: {"auroc_ci": [0.7497, 0.7748], "auprc_ci": [0.0524, 0.0684], "utility_ci": [0.1119, 0.1782]}
+total time 4456s | checkpoint checkpoints\gru_d_lr5e-4_ema_clean_s2_cross_hospital.pt | row -> results\runs.csv
