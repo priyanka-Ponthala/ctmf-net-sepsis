@@ -5,6 +5,7 @@ from components import ui
 from components.theme import CLINICAL, PATTERN, PRIMARY
 
 GITHUB_URL = "https://github.com/priyanka-Ponthala/ctmf-net-sepsis"
+DEMO_URL = "https://ctmf-net-sepsis.streamlit.app"
 
 ui.header("About CTMF-Net", "Clinical Trajectory and Missingness Fusion Network: an explainable, missingness-aware model for early sepsis warning.")
 
@@ -66,5 +67,5 @@ with c2, st.container(key="card_limits"):
 - This demo shows 12 test patients; SHAP is precomputed at 3 hours per patient.
 """)
 
-st.markdown(f"Code: [{GITHUB_URL}]({GITHUB_URL})")
+st.markdown(f"Code: [{GITHUB_URL}]({GITHUB_URL})  \nLive demo: [{DEMO_URL}]({DEMO_URL})")
 ui.footer()
